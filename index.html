@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ENDR — Topology Optimization via Frequency Tuning of Neural Design Representations</title>
+  <meta name="description" content="Interactive research companion for Explicit Neural Design Representations (ENDR, ACM SCF '21) by Nikan Doosti, Julian Panetta, and Vahid Babaei: continuous generative design, Fourier feature frequency tuning, differentiable physics, and neural upsampling for topology optimization.">
+  <meta name="author" content="Nikan Doosti, Julian Panetta, Vahid Babaei">
+  <meta name="keywords" content="Explicit Neural Design Representations, ENDR, topology optimization, Fourier features, differentiable physics, neural upsampling, VoxelFEM, computational fabrication, SCF 2021, Nikan Doosti">
+  <link rel="canonical" href="https://nikronic.com/endr/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ENDR — Topology Optimization via Frequency Tuning of Neural Design Representations">
+  <meta property="og:description" content="Play with verified continuous neural topology optimization models, Fourier frequency control (σ), differentiable FEM trajectories, and coarse-to-fine neural upsampling.">
+  <meta property="og:url" content="https://nikronic.com/endr/">
+  <meta property="og:image" content="https://nikronic.com/endr/data/v1/fields/mbb-300x100-s13-at-900x300.png">
+
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/demo.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Topology Optimization via Frequency Tuning of Neural Design Representations",
+    "alternativeHeadline": "Explicit Neural Design Representations (ENDR) Interactive Research Demo",
+    "url": "https://nikronic.com/endr/",
+    "sameAs": "https://doi.org/10.1145/3485114.3485124",
+    "encodingFormat": "text/html",
+    "datePublished": "2021-10-28",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Nikan Doosti",
+        "url": "https://nikronic.com",
+        "sameAs": "https://orcid.org/0000-0001-9152-8094"
+      },
+      {
+        "@type": "Person",
+        "name": "Julian Panetta"
+      },
+      {
+        "@type": "Person",
+        "name": "Vahid Babaei"
+      }
+    ],
+    "publisher": {
+      "@type": "Organization",
+      "name": "Association for Computing Machinery (ACM)"
+    },
+    "isPartOf": {
+      "@type": "PublicationEvent",
+      "name": "Proceedings of the 6th Annual ACM Symposium on Computational Fabrication (SCF '21)"
+    },
+    "associatedMedia": {
+      "@type": "MediaObject",
+      "contentUrl": "https://nikronic.com/assets/pdf/toftndr.pdf",
+      "encodingFormat": "application/pdf"
+    },
+    "keywords": "topology optimization, coordinate-based neural networks, Fourier feature mapping, differentiable physics, neural upsampling, generative design",
+    "abstract": "Structural topology optimization seeks to distribute material throughout a design domain in a way that maximizes a certain performance goal. We parameterize designs via coordinate-based neural networks with Fourier feature mapping, enabling realization of a range of designs using a single mesh by tuning the frequency content independently of the finite element discretization grid, yielding mesh-independent results and sub-pixel filtering suited to continuous neural upsampling."
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="https://nikronic.com" rel="noopener">
+        <span>← nikronic.com</span>
+        <span class="brand-sep">/</span>
+        <span>ENDR Demo</span>
+      </a>
+      <nav class="nav-links" aria-label="Demo sections">
+        <a href="#act-1">1. Problem</a>
+        <a href="#act-2">2. Fourier Tuning (σ)</a>
+        <a href="#act-3">3. Neural Upsampling</a>
+        <a href="#act-4">4. 3D Structures</a>
+        <a href="#citation">Citation</a>
+      </nav>
+      <div class="header-controls">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark and light color theme">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO & OVERARCHING RESEARCH FRAMING -->
+    <section class="hero" aria-labelledby="page-title">
+      <div class="venue-row">
+        <span class="pill pill-accent">ACM SCF '21</span>
+        <span class="pill pill-neutral">Interactive Research Companion</span>
+        <span class="pill pill-neutral">Verified VoxelFEM Data · Zero Faked Solutions</span>
+      </div>
+
+      <h1 id="page-title">Topology Optimization via Frequency Tuning of Neural Design Representations</h1>
+      <p class="hero-subtitle">
+        <strong>Nikan Doosti</strong>, Julian Panetta, and Vahid Babaei — Exploring continuous coordinate-based neural fields
+        (<span class="mono">ENDR</span>), Fourier feature frequency control (<span class="mono">σ</span>), and coarse-to-fine
+        neural upsampling as a compute- and memory-efficient alternative to brute-force mesh scaling.
+      </p>
+
+      <div class="action-row">
+        <a class="btn btn-primary" href="https://nikronic.com/assets/pdf/toftndr.pdf" target="_blank" rel="noopener">Read Paper (PDF)</a>
+        <a class="btn" href="https://doi.org/10.1145/3485114.3485124" target="_blank" rel="noopener">ACM DOI</a>
+        <a class="btn" href="https://github.com/nikronic/ndr" target="_blank" rel="noopener">Research Code (ndr)</a>
+        <a class="btn" href="#act-3">Jump to σ ↔ Mesh Playground</a>
+      </div>
+
+      <div class="umbrella-box">
+        <div class="umbrella-label">Research Philosophy &amp; Framing</div>
+        <p>
+          If we were infinitely rich in compute and data, we could dump all the data in the world into the largest
+          parameter-count model until out-of-distribution becomes in-distribution. In the real physical world, however,
+          data, parameters, and compute are bounded—so why not bring back what we already know from first principles and
+          mathematical fundamentals to guide learning, while reserving neural flexibility and data for generalization?
+        </p>
+      </div>
+
+      <div class="depth-bar" role="region" aria-label="Reading depth control">
+        <span class="depth-bar-label">Reading Depth:</span>
+        <div class="segmented" id="depth-selector" role="tablist">
+          <button type="button" data-depth="intro" role="tab" aria-selected="false">Newcomer Intuition</button>
+          <button type="button" data-depth="standard" class="active" role="tab" aria-selected="true">Interactive Method</button>
+          <button type="button" data-depth="expert" role="tab" aria-selected="false">Research Expert (Open All Details)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT I: PROBLEM & MESH-SCALING WALL -->
+    <section class="act" id="act-1" aria-labelledby="act-1-title">
+      <div class="act-header">
+        <div>
+          <div class="act-kicker">Act I · The Problem &amp; The Mesh-Scaling Wall</div>
+          <h2 id="act-1-title">Continuous Design Fields vs. Discrete Voxel Scaling</h2>
+        </div>
+        <a class="paper-ref" href="https://nikronic.com/assets/pdf/toftndr.pdf#page=3" target="_blank" rel="noopener">Paper §3–4 · Fig. 1 ↗</a>
+      </div>
+
+      <blockquote class="thesis-anchor">
+        <em>“Using what we already know to shrink the optimization landscape.”</em>
+      </blockquote>
+
+      <p class="prose">
+        Structural topology optimization asks a deceptively simple question: given fixed supports, an external load, and a strict
+        material budget (for example, filling only <strong>30%</strong> of the domain), where should material go to produce the
+        stiffest possible structure (minimum elastic compliance <em>J</em>)? Traditional methods assign one scalar variable to every
+        pixel or voxel. Getting finer structural detail forces refining the finite-element mesh—causing degrees of freedom,
+        memory, and solver runtime to explode. Instead of searching an unbounded black-box space or scaling a massive discrete grid,
+        ENDR represents density as a compact, continuous function <code>ρ<sub>θ</sub>(x, y)</code> guided directly by continuum elasticity.
+      </p>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3>MBB Beam Domain &amp; Finite-Element Scaling Explorer</h3>
+            <p class="card-sub">Inspect boundary conditions and slide the discretization grid to see why high-resolution voxel optimization becomes prohibitive.</p>
+          </div>
+          <span class="pill badge-conceptual">Conceptual Intuition</span>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-group">
+            <label for="act1-res-slider">
+              <span>Discretization Mesh Resolution</span>
+              <span id="act1-res-label" class="control-value">300 × 100</span>
+            </label>
+            <input id="act1-res-slider" type="range" min="0" max="5" step="1" value="2">
+          </div>
+          <div class="control-group">
+            <label><span>Inspect Physics Component</span></label>
+            <div class="chip-row" id="act1-bc-chips">
+              <button type="button" class="chip active" data-bc="all">All BCs</button>
+              <button type="button" class="chip" data-bc="load">Load F</button>
+              <button type="button" class="chip" data-bc="sym">Symmetry Roller</button>
+              <button type="button" class="chip" data-bc="pin">Pin Support</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="beam-stage">
+          <div class="beam-canvas-wrap">
+            <canvas id="act1-canvas" width="900" height="300" aria-label="MBB beam boundary conditions and finite element mesh schematic"></canvas>
+            <noscript>
+              <img src="data/v1/fields/mbb-300x100-s6.png" alt="MBB beam optimized at 300x100 with sigma=6">
+            </noscript>
+          </div>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-box">
+            <div class="metric-label">Finite Elements (N<sub>e</sub>)</div>
+            <div class="metric-val" id="act1-elements">30,000</div>
+            <div class="metric-sub">Discrete voxel variables</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">2D Elasticity DOFs</div>
+            <div class="metric-val" id="act1-dofs">60,802</div>
+            <div class="metric-sub">Sparse Cholesky system size</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">ENDR Parameters</div>
+            <div class="metric-val">658,689</div>
+            <div class="metric-sub">Constant across ALL query meshes</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Observed 900×300 Voxel OC</div>
+            <div class="metric-val">50m 46s+</div>
+            <div class="metric-sub">Stopped at J = 328.70 (still above ENDR)</div>
+          </div>
+        </div>
+        <p class="js-status-note" id="act1-bc-note">
+          Half-MBB beam: downward unit load applied at top-left, horizontal symmetry roller along the left edge (u<sub>x</sub> = 0), vertical roller support at bottom-right (u<sub>y</sub> = 0), material budget V<sub>0</sub> = 30%.
+        </p>
+      </article>
+    </section>
+
+    <!-- ACT II: FOURIER FEATURES AS A DIFFERENTIABLE LAYER -->
+    <section class="act" id="act-2" aria-labelledby="act-2-title">
+      <div class="act-header">
+        <div>
+          <div class="act-kicker">Act II · Frequency Tuning &amp; Spectral Control</div>
+          <h2 id="act-2-title">Tuning Structural Complexity on a Single Mesh via σ</h2>
+        </div>
+        <a class="paper-ref" href="https://nikronic.com/assets/pdf/toftndr.pdf#page=5" target="_blank" rel="noopener">Paper §5.1–5.2 · Fig. 2 &amp; 4 ↗</a>
+      </div>
+
+      <blockquote class="thesis-anchor">
+        <em>“Inductive biases integrated as a differentiable optimization layer.”</em>
+      </blockquote>
+
+      <p class="prose">
+        Standard coordinate MLPs suffer from <em>spectral bias</em>: they naturally learn overly smooth, low-frequency blobs and
+        struggle to represent crisp structural boundaries. By inserting a differentiable Fourier feature layer
+        <code>γ(x) = [sin(2π B x), cos(2π B x)]</code> with Gaussian frequencies <code>B ~ N(0, σ²)</code> directly in front
+        of the MLP, frequency bandwidth becomes an explicit, interpretable structural dial. Small <code>σ</code> yields simple,
+        thick load paths; larger <code>σ</code> unlocks intricate truss hierarchies—all on the <strong>exact same coarse FEM mesh</strong>.
+      </p>
+
+      <!-- Widget 2A: Conceptual Fourier Sandbox -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3>Why Fourier Features? Spectral Bandwidth Intuition</h3>
+            <p class="card-sub">Drag σ to see how the Gaussian frequency matrix B controls the sharpest spatial transitions a coordinate network can represent.</p>
+          </div>
+          <span class="pill badge-conceptual">Conceptual Intuition</span>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-group">
+            <label for="act2-toy-sigma">
+              <span>Fourier Scale σ (Bandwidth of B ~ N(0, σ²))</span>
+              <span id="act2-toy-sigma-val" class="control-value">σ = 6.0</span>
+            </label>
+            <input id="act2-toy-sigma" type="range" min="0.5" max="15" step="0.5" value="6">
+          </div>
+          <div class="control-group">
+            <label><span>Regime Interpretation</span></label>
+            <div id="act2-toy-regime" class="js-status-note" style="margin-top:0.2rem;">
+              Balanced structural ribs: crisp member edges without aliasing noise.
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="loupe-panel">
+            <div class="loupe-panel-title">
+              <span>1D Basis Waves sin(2π b<sub>k</sub> x)</span>
+              <span class="mono" style="color:var(--muted);">Reconstructable edge sharpness</span>
+            </div>
+            <canvas id="act2-toy-1d" class="loupe-canvas" width="480" height="240"></canvas>
+          </div>
+          <div class="loupe-panel">
+            <div class="loupe-panel-title">
+              <span>2D Random Fourier Feature Field</span>
+              <span class="mono" style="color:var(--muted);">Spatial scale prior before physics</span>
+            </div>
+            <canvas id="act2-toy-2d" class="loupe-canvas" width="480" height="240"></canvas>
+          </div>
+        </div>
+      </article>
+
+      <!-- Widget 2B: Authentic Figure 2 Sigma Explorer -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3>Verified 300 × 100 ENDR Topology Explorer (Paper Fig. 2)</h3>
+            <p class="card-sub">Every topology below is a genuine 5,000-step ENDR optimization verified by an independent direct VoxelFEM elasticity solve.</p>
+          </div>
+          <span class="pill badge-authentic">100% Authentic Checkpoints</span>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-group">
+            <label for="act2-sigma-slider">
+              <span>Fourier Frequency Scale σ</span>
+              <span id="act2-sigma-val" class="control-value">σ = 6</span>
+            </label>
+            <input id="act2-sigma-slider" type="range" min="0" max="6" step="1" value="3">
+            <div class="chip-row" id="act2-sigma-chips" style="margin-top:0.45rem;"></div>
+          </div>
+          <div class="control-group">
+            <label><span>Display Options</span></label>
+            <div class="toggle-row" style="margin-top:0.35rem;">
+              <label><input type="checkbox" id="act2-show-bc" checked> Show Loads &amp; Supports</label>
+              <label><input type="checkbox" id="act2-threshold"> Binary Threshold (ρ ≥ 0.5)</label>
+            </div>
+            <p class="js-status-note" id="act2-sweep-note">7 verified paper-grid checkpoints loaded from manifest.json (expands automatically when Triton dense sweeps are added).</p>
+          </div>
+        </div>
+
+        <div class="beam-stage">
+          <div class="beam-canvas-wrap">
+            <canvas id="act2-beam-canvas" width="900" height="300" aria-label="Verified MBB beam density topology for selected sigma"></canvas>
+            <svg class="beam-overlay-svg" id="act2-bc-svg" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <noscript>
+              <img src="data/v1/fields/mbb-300x100-s6.png" alt="Verified MBB beam topology at 300x100, sigma=6, compliance J=285.87">
+            </noscript>
+          </div>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-box">
+            <div class="metric-label">Verified Compliance J</div>
+            <div class="metric-val" id="act2-j">285.869</div>
+            <div class="metric-sub" id="act2-j-pub">Paper Table/Fig. 2: 285.7</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Binary Compliance J<sub>bin</sub></div>
+            <div class="metric-val" id="act2-jbin">278.429</div>
+            <div class="metric-sub">Unfiltered direct FEM solve</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Material Volume V</div>
+            <div class="metric-val" id="act2-vol">0.29989</div>
+            <div class="metric-sub">Target budget: 0.3000</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Optimal Target Mesh</div>
+            <div class="metric-val" id="act2-target-grid">375 × 125</div>
+            <div class="metric-sub" id="act2-target-sub">Lowest neural J<sub>diff</sub> (Fig. 5)</div>
+          </div>
+        </div>
+
+        <!-- Expert Drawer 1: Mesh Independence (Figure 4) -->
+        <details class="expert-drawer">
+          <summary>
+            <span>For Researchers · Mesh Independence Across Training Grids (Paper Fig. 4)</span>
+            <span class="pill pill-neutral">Tier 3 Deep-Dive</span>
+          </summary>
+          <div class="expert-body">
+            <p style="margin-top:0;">
+              Fixing <code>σ</code> preserves the global structural topology across independently trained FEM resolutions—from
+              <code>90×30</code> all the way up to <code>450×150</code>—because the Fourier feature scale decouples design
+              length-scale from element size.
+              <a href="https://nikronic.com/assets/pdf/toftndr.pdf#page=5" target="_blank" rel="noopener">See Paper Fig. 4 ↗</a>
+            </p>
+            <div class="chip-row" id="act2-fig4-toggle">
+              <button type="button" class="chip active" data-fig4-sigma="2">σ = 2 (Simple Truss · IoU 0.940)</button>
+              <button type="button" class="chip" data-fig4-sigma="6">σ = 6 (Fine Truss · IoU 0.699 → 0.829)</button>
+            </div>
+            <div class="mini-gallery" id="act2-fig4-gallery"></div>
+          </div>
+        </details>
+
+        <!-- Expert Drawer 2: Voxel Filter Radius & 2D Benchmarks (Figures 3 & 6) -->
+        <details class="expert-drawer">
+          <summary>
+            <span>For Researchers · Voxel Checkerboarding (Fig. 3) &amp; 2D Bridge / Roof Benchmarks (Fig. 6)</span>
+            <span class="pill pill-neutral">Tier 3 Deep-Dive</span>
+          </summary>
+          <div class="expert-body">
+            <p style="margin-top:0;">
+              In classical density-based Voxel OC (<code>120×40</code>), removing the spatial filter (<code>r = 0</code>) produces
+              numerical checkerboarding, while enlarging the filter radius (<code>r = 1 → 4</code>) smears edges into gray material
+              and drives continuous compliance from <strong>351.99</strong> up to <strong>690.40</strong>.
+              <a href="https://nikronic.com/assets/pdf/toftndr.pdf#page=5" target="_blank" rel="noopener">Paper Fig. 3 ↗</a>
+            </p>
+            <div class="mini-gallery" id="act2-fig3-gallery"></div>
+            <h4 style="margin:1.1rem 0 0.4rem;">2D Generalization: Bridge &amp; Roof (ENDR vs. Voxel OC, Paper Fig. 6)</h4>
+            <p style="margin:0 0 0.5rem;">
+              Using the adaptive paper volume barrier cap (<code>min(J/L<sub>v</sub>, J<sub>1</sub>/(3 L<sub>v1</sub>))</code>),
+              ENDR outperforms Voxel OC on both 2D Bridge and 2D Roof at matched volume <code>V<sub>0</sub> = 0.40</code>.
+              <a href="https://nikronic.com/assets/pdf/toftndr.pdf#page=7" target="_blank" rel="noopener">Paper Fig. 6 ↗</a>
+            </p>
+            <div class="mini-gallery" id="act2-fig6-gallery"></div>
+          </div>
+        </details>
+      </article>
+    </section>
+
+    <!-- ACT III: DIFFERENTIABLE PHYSICS & COUPLED SIGMA <-> TARGET MESH UPSAMPLING -->
+    <section class="act" id="act-3" aria-labelledby="act-3-title">
+      <div class="act-header">
+        <div>
+          <div class="act-kicker">Act III · Differentiable Physics &amp; Neural Upsampling</div>
+          <h2 id="act-3-title">Associating σ to Target Mesh Resolution (300×100 → 900×300)</h2>
+        </div>
+        <a class="paper-ref" href="https://nikronic.com/assets/pdf/toftndr.pdf#page=6" target="_blank" rel="noopener">Paper §5.3 · Fig. 5 ↗</a>
+      </div>
+
+      <blockquote class="thesis-anchor">
+        <em>“Using what we already know to ground neural representations—embedding differentiable physics validation inside optimization rather than as a post-processing step.”</em>
+      </blockquote>
+
+      <p class="prose">
+        Because VoxelFEM's linear elasticity solve and adjoint compliance gradients sit directly inside the neural network's
+        backpropagation graph, every update is physically grounded. More remarkably, tuning <code>σ</code> on a single coarse
+        training mesh (<code>300×100</code>, only 30,000 elements) acts as <strong>sub-pixel filtering</strong>: a higher
+        <code>σ</code> encodes intricate sub-pixel load paths whose natural physical resolution is a much finer mesh.
+        At <code>σ = 13</code>, directly querying the frozen coarse-trained network at <code>900×300</code> (270,000 elements—9× larger)
+        yields a crisp, near-optimal structure in <strong>11 min 22 s</strong> (<code>J = 290.88</code>), beating 50+ minutes
+        of direct <code>900×300</code> Voxel OC (<code>J = 328.70</code>).
+      </p>
+
+      <!-- Widget 3A: Coupled Sigma <-> Target Mesh Playground + Magnifying Loupe -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3>Interactive σ ↔ Target-Mesh Playground &amp; Sub-Pixel Magnifier</h3>
+            <p class="card-sub">Rotate σ to see its optimal target mesh shift from 375×125 → 675×225 → 900×300, then hover over the beam to inspect sub-pixel struts resolving under neural upsampling.</p>
+          </div>
+          <span class="pill badge-authentic">54 Verified Neural Upsamples</span>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-group">
+            <label for="act3-sigma-slider">
+              <span>Trained Coarse Model σ (300×100)</span>
+              <span id="act3-sigma-val" class="control-value">σ = 13</span>
+            </label>
+            <input id="act3-sigma-slider" type="range" min="0" max="5" step="1" value="5">
+            <div class="chip-row" id="act3-sigma-chips" style="margin-top:0.45rem;"></div>
+          </div>
+
+          <div class="control-group">
+            <label for="act3-grid-slider">
+              <span>Neural Query Target Grid (grid<sub>t</sub>)</span>
+              <span id="act3-grid-val" class="control-value">900 × 300 (9.0× elements)</span>
+            </label>
+            <input id="act3-grid-slider" type="range" min="0" max="8" step="1" value="8">
+            <div class="toggle-row" style="margin-top:0.45rem;">
+              <label><input type="checkbox" id="act3-autosnap" checked> ★ Auto-snap to natural optimal target grid</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="beam-stage">
+          <div class="beam-canvas-wrap" id="act3-main-wrap" style="cursor:crosshair;">
+            <canvas id="act3-main-canvas" width="900" height="300" aria-label="Neural upsampled MBB beam interactive inspection canvas"></canvas>
+            <noscript>
+              <img src="data/v1/fields/mbb-300x100-s13-at-900x300.png" alt="MBB beam trained at 300x100 with sigma=13 and neural-sampled at 900x300">
+            </noscript>
+          </div>
+          <div class="hotspot-row">
+            <span class="js-status-note" style="margin:0;">Move pointer over beam to inspect, or jump to a region:</span>
+            <button type="button" class="chip" data-hotspot="0.37,0.48">Fine Truss Junction</button>
+            <button type="button" class="chip" data-hotspot="0.62,0.58">Thin Diagonal Micro-Strut</button>
+            <button type="button" class="chip" data-hotspot="0.88,0.72">Right Support Arch</button>
+          </div>
+        </div>
+
+        <div class="loupe-grid">
+          <div class="loupe-panel">
+            <div class="loupe-panel-title">
+              <span>Coarse Training Grid (300 × 100)</span>
+              <span class="mono" style="color:var(--muted);">Raw element pixels (4× zoom)</span>
+            </div>
+            <canvas id="act3-loupe-coarse" class="loupe-canvas pixelated" width="440" height="248"></canvas>
+          </div>
+          <div class="loupe-panel">
+            <div class="loupe-panel-title">
+              <span>Neural Query on <span id="act3-loupe-target-label">900 × 300</span></span>
+              <span class="mono" style="color:var(--accent);">Continuous ρ<sub>θ</sub>(x, y) (4× zoom)</span>
+            </div>
+            <canvas id="act3-loupe-fine" class="loupe-canvas" width="440" height="248"></canvas>
+          </div>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-box">
+            <div class="metric-label">Raw Neural Query J</div>
+            <div class="metric-val" id="act3-raw-j">290.884</div>
+            <div class="metric-sub" id="act3-raw-vol">Volume: 0.29870</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Post-OC Fine Compliance</div>
+            <div class="metric-val" id="act3-final-j">290.021</div>
+            <div class="metric-sub" id="act3-oc-steps">Refined in 320 OC steps</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Neural J<sub>diff</sub> (Fig. 5)</div>
+            <div class="metric-val" id="act3-jdiff">11.461</div>
+            <div class="metric-sub" id="act3-opt-badge">★ Optimal finer mesh for σ = 13</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Target Elements</div>
+            <div class="metric-val" id="act3-elements">270,000</div>
+            <div class="metric-sub">Trained on only 30,000</div>
+          </div>
+        </div>
+
+        <!-- Synchronized Charts: Fig 5 J_diff + 900x300 Speedup -->
+        <div class="two-col" style="margin-top:1.15rem;">
+          <div class="chart-wrap">
+            <div class="loupe-panel-title">
+              <span>Paper Fig. 5 · Neural J<sub>diff</sub> vs. Target Mesh</span>
+              <span class="mono" style="color:var(--muted);">★ = min J<sub>diff</sub> per σ</span>
+            </div>
+            <svg id="act3-fig5-svg" viewBox="0 0 520 270" role="img" aria-label="Neural upsampling compliance reduction across target mesh resolutions"></svg>
+          </div>
+          <div class="chart-wrap">
+            <div class="loupe-panel-title">
+              <span>900 × 300 Benchmark · Wall Time vs. Compliance</span>
+              <span class="mono" style="color:var(--accent);">-78.1% time · -11.5% J</span>
+            </div>
+            <svg id="act3-bench-svg" viewBox="0 0 520 270" role="img" aria-label="900x300 Voxel OC vs coarse ENDR training plus neural sampling compliance over wall time"></svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- Widget 3B: Differentiable Physics Optimization Trajectory Scrubber -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3>Differentiable Physics Optimization Trajectory</h3>
+            <p class="card-sub">Scrub real training checkpoints alongside the logged VoxelFEM compliance J(t) and volume V(t) traces.</p>
+          </div>
+          <span class="pill badge-authentic">Verified Training Logs</span>
+        </div>
+
+        <div class="trajectory-bar">
+          <button type="button" id="act3-traj-play" class="btn btn-primary">▶ Play</button>
+          <div class="chip-row" id="act3-traj-runs"></div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-group">
+            <label for="act3-traj-slider">
+              <span>Saved Checkpoint Iteration</span>
+              <span id="act3-traj-step-val" class="control-value">Step 5000 / 5000</span>
+            </label>
+            <input id="act3-traj-slider" type="range" min="0" max="9" step="1" value="9">
+          </div>
+          <div class="control-group">
+            <label><span>Step Telemetry</span></label>
+            <div id="act3-traj-telemetry" class="mono" style="font-size:0.86rem;margin-top:0.25rem;color:var(--ink);">
+              J = 284.97 · V = 0.30004
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="beam-stage">
+            <div class="beam-canvas-wrap">
+              <img id="act3-traj-img" src="data/v1/trajectories/mbb-300x100-s13/step-05000.png" alt="ENDR optimization checkpoint frame">
+            </div>
+            <p class="js-status-note" id="act3-traj-note">
+              Loaded archived 500-step checkpoints (steps 500–5000). Running the 32-minute local script adds logarithmic early frames (steps 1–500) automatically.
+            </p>
+          </div>
+          <div class="chart-wrap">
+            <div class="loupe-panel-title">
+              <span>Logged Compliance J(t) &amp; Volume V(t)</span>
+              <span class="mono" style="color:var(--muted);">5,000 Adam + VoxelFEM steps</span>
+            </div>
+            <svg id="act3-traj-svg" viewBox="0 0 520 245" role="img" aria-label="Logged compliance and volume convergence curves"></svg>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ACT IV: 3D CONTINUOUS NEURAL STRUCTURES (PHASE 3 TRITON EXPANSION SLOT) -->
+    <section class="act" id="act-4" aria-labelledby="act-4-title">
+      <div class="act-header">
+        <div>
+          <div class="act-kicker">Act IV · 3D Continuous Neural Structures</div>
+          <h2 id="act-4-title">Scaling Frequency Tuning to 3D Volumetric Domains</h2>
+        </div>
+        <a class="paper-ref" href="https://nikronic.com/assets/pdf/toftndr.pdf#page=7" target="_blank" rel="noopener">Paper §5.4 · Fig. 1, 7, 8 ↗</a>
+      </div>
+
+      <p class="prose">
+        The memory bottleneck of voxel topology optimization grows cubically in 3D (<code>n<sub>x</sub> × n<sub>y</sub> × n<sub>z</sub></code>).
+        Because ENDR maps 3D coordinates <code>(x, y, z)</code> through a compact Fourier-feature MLP, tuning <code>σ</code> on a
+        single 3D multigrid domain transitions smoothly from bulk organic shells to intricate 3D space-frame trusses—ready for
+        continuous 3D upsampling and additive manufacturing.
+      </p>
+
+      <article class="card" id="act4-container">
+        <div class="viewer-3d-placeholder">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+            <strong>Interactive 3D Orbit Viewer · Ready for Triton HPC Export</strong>
+            <span class="pill pill-neutral">Schema Slot Active (data/v1/meshes3d/)</span>
+          </div>
+          <p class="prose" style="margin:0;">
+            No 3D <code>.glb</code> isosurfaces are bundled in this initial 2D release yet. Explore the published 3D Bridge and 3D
+            Cantilever results directly in <a href="https://nikronic.com/assets/pdf/toftndr.pdf#page=7" target="_blank" rel="noopener">Paper Section 5.4 (Figures 1, 7 &amp; 8)</a>.
+            Once the included Aalto Triton Slurm job (<code>tools/demo_runs/slurm/triton_3d_showcase.sh</code>) exports 3D
+            <code>.glb</code> meshes into <code>data/v1/meshes3d/</code>, this card automatically upgrades into an interactive 3D orbit/zoom viewer.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- CITATION & ARTIFACT PROVENANCE -->
+    <section class="act" id="citation" aria-labelledby="citation-title">
+      <div class="act-header">
+        <div>
+          <div class="act-kicker">Citation &amp; Provenance</div>
+          <h2 id="citation-title">Reference &amp; Reproducibility</h2>
+        </div>
+      </div>
+
+      <p class="prose">
+        All 2D structural fields, compliance measurements, volume fractions, and runtime curves displayed on this page are exported
+        directly from verified runs of <a href="https://github.com/nikronic/ndr" target="_blank" rel="noopener">github.com/nikronic/ndr</a>
+        using direct sparse Cholesky <code>VoxelFEM</code> solves. Only the introductory schematic (Act I) and Fourier basis wave
+        sandbox (Act II) are conceptual intuition widgets, explicitly badged as such.
+      </p>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>BibTeX</h3>
+            <p class="card-sub">ACM Symposium on Computational Fabrication (SCF '21)</p>
+          </div>
+          <button type="button" class="btn" id="copy-bibtex">Copy BibTeX</button>
+        </div>
+        <pre class="bibtex-block" id="bibtex-text">@inproceedings{doosti2021endr,
+  author    = {Doosti, Nikan and Panetta, Julian and Babaei, Vahid},
+  title     = {Topology Optimization via Frequency Tuning of Neural Design Representations},
+  booktitle = {Proceedings of the 6th Annual ACM Symposium on Computational Fabrication},
+  series    = {SCF '21},
+  year      = {2021},
+  articleno = {1},
+  numpages  = {9},
+  publisher = {Association for Computing Machinery},
+  doi       = {10.1145/3485114.3485124},
+  url       = {https://nikronic.com/assets/pdf/toftndr.pdf}
+}</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© Nikan Doosti · Hosted at <a href="https://nikronic.com/endr/">nikronic.com/endr</a></span>
+    <span>
+      <a href="https://nikronic.com">Main Site</a> ·
+      <a href="https://nikronic.com/assets/pdf/toftndr.pdf">Paper PDF</a> ·
+      <a href="https://github.com/nikronic/ndr">Source Code</a>
+    </span>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

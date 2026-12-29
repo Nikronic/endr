@@ -1,0 +1,1548 @@
+{
+  "total_steps": 5000,
+  "wall_seconds": 672.73,
+  "series": [
+    {
+      "step": 1,
+      "compliance": 693.5945,
+      "loss": 1174.7715,
+      "volume": 0.574421
+    },
+    {
+      "step": 2,
+      "compliance": 693.9254,
+      "loss": 1174.91,
+      "volume": 0.574327
+    },
+    {
+      "step": 3,
+      "compliance": 694.2563,
+      "loss": 1175.0486,
+      "volume": 0.574234
+    },
+    {
+      "step": 4,
+      "compliance": 694.5876,
+      "loss": 1175.1873,
+      "volume": 0.574141
+    },
+    {
+      "step": 5,
+      "compliance": 694.9191,
+      "loss": 1175.3262,
+      "volume": 0.574048
+    },
+    {
+      "step": 6,
+      "compliance": 695.2512,
+      "loss": 1175.4653,
+      "volume": 0.573955
+    },
+    {
+      "step": 7,
+      "compliance": 695.5834,
+      "loss": 1175.6044,
+      "volume": 0.573861
+    },
+    {
+      "step": 8,
+      "compliance": 695.916,
+      "loss": 1175.7437,
+      "volume": 0.573768
+    },
+    {
+      "step": 9,
+      "compliance": 696.249,
+      "loss": 1175.8828,
+      "volume": 0.573674
+    },
+    {
+      "step": 10,
+      "compliance": 696.5823,
+      "loss": 1176.0217,
+      "volume": 0.57358
+    },
+    {
+      "step": 11,
+      "compliance": 696.9161,
+      "loss": 1176.1609,
+      "volume": 0.573485
+    },
+    {
+      "step": 12,
+      "compliance": 697.2508,
+      "loss": 1176.3,
+      "volume": 0.573391
+    },
+    {
+      "step": 13,
+      "compliance": 697.586,
+      "loss": 1176.4391,
+      "volume": 0.573296
+    },
+    {
+      "step": 14,
+      "compliance": 697.9219,
+      "loss": 1176.5782,
+      "volume": 0.5732
+    },
+    {
+      "step": 15,
+      "compliance": 698.2592,
+      "loss": 1176.7177,
+      "volume": 0.573104
+    },
+    {
+      "step": 16,
+      "compliance": 698.5972,
+      "loss": 1176.8568,
+      "volume": 0.573008
+    },
+    {
+      "step": 17,
+      "compliance": 698.937,
+      "loss": 1176.9966,
+      "volume": 0.572911
+    },
+    {
+      "step": 18,
+      "compliance": 699.2779,
+      "loss": 1177.1366,
+      "volume": 0.572814
+    },
+    {
+      "step": 19,
+      "compliance": 699.6202,
+      "loss": 1177.2767,
+      "volume": 0.572716
+    },
+    {
+      "step": 20,
+      "compliance": 699.9643,
+      "loss": 1177.4172,
+      "volume": 0.572617
+    },
+    {
+      "step": 21,
+      "compliance": 700.3105,
+      "loss": 1177.5582,
+      "volume": 0.572517
+    },
+    {
+      "step": 22,
+      "compliance": 700.6582,
+      "loss": 1177.6995,
+      "volume": 0.572417
+    },
+    {
+      "step": 23,
+      "compliance": 701.0084,
+      "loss": 1177.8412,
+      "volume": 0.572316
+    },
+    {
+      "step": 24,
+      "compliance": 701.3603,
+      "loss": 1177.9833,
+      "volume": 0.572214
+    },
+    {
+      "step": 25,
+      "compliance": 701.7147,
+      "loss": 1178.1261,
+      "volume": 0.572112
+    },
+    {
+      "step": 26,
+      "compliance": 702.0721,
+      "loss": 1178.2699,
+      "volume": 0.572008
+    },
+    {
+      "step": 27,
+      "compliance": 702.4313,
+      "loss": 1178.4139,
+      "volume": 0.571904
+    },
+    {
+      "step": 28,
+      "compliance": 702.794,
+      "loss": 1178.5588,
+      "volume": 0.571798
+    },
+    {
+      "step": 29,
+      "compliance": 703.1588,
+      "loss": 1178.7045,
+      "volume": 0.571692
+    },
+    {
+      "step": 30,
+      "compliance": 703.5266,
+      "loss": 1178.8508,
+      "volume": 0.571584
+    },
+    {
+      "step": 35,
+      "compliance": 705.412,
+      "loss": 1179.5956,
+      "volume": 0.57103
+    },
+    {
+      "step": 40,
+      "compliance": 707.3832,
+      "loss": 1180.365,
+      "volume": 0.570446
+    },
+    {
+      "step": 45,
+      "compliance": 709.449,
+      "loss": 1181.1626,
+      "volume": 0.569828
+    },
+    {
+      "step": 50,
+      "compliance": 711.6171,
+      "loss": 1181.9907,
+      "volume": 0.569176
+    },
+    {
+      "step": 55,
+      "compliance": 713.8978,
+      "loss": 1182.8546,
+      "volume": 0.568485
+    },
+    {
+      "step": 59,
+      "compliance": 715.8071,
+      "loss": 1183.5736,
+      "volume": 0.567905
+    },
+    {
+      "step": 60,
+      "compliance": 716.2972,
+      "loss": 1183.7576,
+      "volume": 0.567755
+    },
+    {
+      "step": 65,
+      "compliance": 718.8212,
+      "loss": 1184.7018,
+      "volume": 0.566984
+    },
+    {
+      "step": 70,
+      "compliance": 721.4721,
+      "loss": 1185.688,
+      "volume": 0.56617
+    },
+    {
+      "step": 75,
+      "compliance": 724.2534,
+      "loss": 1186.7183,
+      "volume": 0.565312
+    },
+    {
+      "step": 80,
+      "compliance": 727.171,
+      "loss": 1187.7961,
+      "volume": 0.564411
+    },
+    {
+      "step": 85,
+      "compliance": 730.2222,
+      "loss": 1188.9202,
+      "volume": 0.563465
+    },
+    {
+      "step": 88,
+      "compliance": 732.1179,
+      "loss": 1189.6171,
+      "volume": 0.562876
+    },
+    {
+      "step": 90,
+      "compliance": 733.4088,
+      "loss": 1190.0908,
+      "volume": 0.562475
+    },
+    {
+      "step": 95,
+      "compliance": 736.7263,
+      "loss": 1191.3053,
+      "volume": 0.56144
+    },
+    {
+      "step": 100,
+      "compliance": 740.1674,
+      "loss": 1192.5597,
+      "volume": 0.560362
+    },
+    {
+      "step": 105,
+      "compliance": 743.7364,
+      "loss": 1193.8567,
+      "volume": 0.559241
+    },
+    {
+      "step": 110,
+      "compliance": 747.4239,
+      "loss": 1195.1921,
+      "volume": 0.558079
+    },
+    {
+      "step": 115,
+      "compliance": 751.2245,
+      "loss": 1196.5631,
+      "volume": 0.556876
+    },
+    {
+      "step": 117,
+      "compliance": 752.7758,
+      "loss": 1197.1211,
+      "volume": 0.556384
+    },
+    {
+      "step": 120,
+      "compliance": 755.1318,
+      "loss": 1197.9663,
+      "volume": 0.555635
+    },
+    {
+      "step": 125,
+      "compliance": 759.1373,
+      "loss": 1199.3976,
+      "volume": 0.554356
+    },
+    {
+      "step": 130,
+      "compliance": 763.2277,
+      "loss": 1200.8508,
+      "volume": 0.553044
+    },
+    {
+      "step": 135,
+      "compliance": 767.3982,
+      "loss": 1202.323,
+      "volume": 0.551699
+    },
+    {
+      "step": 140,
+      "compliance": 771.6276,
+      "loss": 1203.8041,
+      "volume": 0.550327
+    },
+    {
+      "step": 145,
+      "compliance": 775.9058,
+      "loss": 1205.2886,
+      "volume": 0.548929
+    },
+    {
+      "step": 146,
+      "compliance": 776.7667,
+      "loss": 1205.5861,
+      "volume": 0.548647
+    },
+    {
+      "step": 150,
+      "compliance": 780.2249,
+      "loss": 1206.7734,
+      "volume": 0.547509
+    },
+    {
+      "step": 155,
+      "compliance": 784.5637,
+      "loss": 1208.2467,
+      "volume": 0.54607
+    },
+    {
+      "step": 160,
+      "compliance": 788.9149,
+      "loss": 1209.7053,
+      "volume": 0.544615
+    },
+    {
+      "step": 165,
+      "compliance": 793.2653,
+      "loss": 1211.1427,
+      "volume": 0.543146
+    },
+    {
+      "step": 170,
+      "compliance": 797.6123,
+      "loss": 1212.5591,
+      "volume": 0.541666
+    },
+    {
+      "step": 175,
+      "compliance": 801.9343,
+      "loss": 1213.9393,
+      "volume": 0.540177
+    },
+    {
+      "step": 180,
+      "compliance": 806.2165,
+      "loss": 1215.2742,
+      "volume": 0.538683
+    },
+    {
+      "step": 185,
+      "compliance": 810.459,
+      "loss": 1216.5624,
+      "volume": 0.537182
+    },
+    {
+      "step": 190,
+      "compliance": 814.6549,
+      "loss": 1217.7987,
+      "volume": 0.535675
+    },
+    {
+      "step": 195,
+      "compliance": 818.7994,
+      "loss": 1218.98,
+      "volume": 0.534164
+    },
+    {
+      "step": 200,
+      "compliance": 822.8992,
+      "loss": 1220.1069,
+      "volume": 0.532645
+    },
+    {
+      "step": 204,
+      "compliance": 826.1409,
+      "loss": 1220.9661,
+      "volume": 0.531425
+    },
+    {
+      "step": 220,
+      "compliance": 838.869,
+      "loss": 1224.061,
+      "volume": 0.526473
+    },
+    {
+      "step": 233,
+      "compliance": 848.9854,
+      "loss": 1226.1731,
+      "volume": 0.522334
+    },
+    {
+      "step": 240,
+      "compliance": 854.3664,
+      "loss": 1227.1592,
+      "volume": 0.520053
+    },
+    {
+      "step": 260,
+      "compliance": 869.541,
+      "loss": 1229.3788,
+      "volume": 0.513287
+    },
+    {
+      "step": 262,
+      "compliance": 871.0463,
+      "loss": 1229.5515,
+      "volume": 0.512588
+    },
+    {
+      "step": 280,
+      "compliance": 884.4291,
+      "loss": 1230.6583,
+      "volume": 0.506117
+    },
+    {
+      "step": 291,
+      "compliance": 892.4399,
+      "loss": 1230.9109,
+      "volume": 0.502001
+    },
+    {
+      "step": 300,
+      "compliance": 898.8671,
+      "loss": 1230.8582,
+      "volume": 0.498546
+    },
+    {
+      "step": 320,
+      "compliance": 912.5736,
+      "loss": 1229.8224,
+      "volume": 0.49063
+    },
+    {
+      "step": 340,
+      "compliance": 925.2269,
+      "loss": 1227.4321,
+      "volume": 0.482472
+    },
+    {
+      "step": 349,
+      "compliance": 930.4717,
+      "loss": 1225.8856,
+      "volume": 0.478762
+    },
+    {
+      "step": 360,
+      "compliance": 936.3821,
+      "loss": 1223.5626,
+      "volume": 0.474242
+    },
+    {
+      "step": 378,
+      "compliance": 944.6904,
+      "loss": 1218.7369,
+      "volume": 0.46698
+    },
+    {
+      "step": 380,
+      "compliance": 945.5039,
+      "loss": 1218.1254,
+      "volume": 0.466188
+    },
+    {
+      "step": 400,
+      "compliance": 952.1264,
+      "loss": 1211.1022,
+      "volume": 0.458568
+    },
+    {
+      "step": 407,
+      "compliance": 953.8164,
+      "loss": 1208.2946,
+      "volume": 0.456042
+    },
+    {
+      "step": 420,
+      "compliance": 956.0383,
+      "loss": 1202.6279,
+      "volume": 0.451592
+    },
+    {
+      "step": 436,
+      "compliance": 957.1136,
+      "loss": 1194.8943,
+      "volume": 0.446595
+    },
+    {
+      "step": 440,
+      "compliance": 957.0901,
+      "loss": 1192.8373,
+      "volume": 0.445437
+    },
+    {
+      "step": 460,
+      "compliance": 955.2715,
+      "loss": 1181.8523,
+      "volume": 0.440199
+    },
+    {
+      "step": 465,
+      "compliance": 954.3947,
+      "loss": 1178.9388,
+      "volume": 0.439031
+    },
+    {
+      "step": 480,
+      "compliance": 950.892,
+      "loss": 1169.8689,
+      "volume": 0.435829
+    },
+    {
+      "step": 494,
+      "compliance": 946.4651,
+      "loss": 1160.9431,
+      "volume": 0.433233
+    },
+    {
+      "step": 500,
+      "compliance": 944.2734,
+      "loss": 1157.0018,
+      "volume": 0.432222
+    },
+    {
+      "step": 523,
+      "compliance": 934.2493,
+      "loss": 1141.1569,
+      "volume": 0.428848
+    },
+    {
+      "step": 552,
+      "compliance": 918.1498,
+      "loss": 1119.3455,
+      "volume": 0.425524
+    },
+    {
+      "step": 581,
+      "compliance": 898.928,
+      "loss": 1095.5493,
+      "volume": 0.422853
+    },
+    {
+      "step": 610,
+      "compliance": 877.5902,
+      "loss": 1070.1005,
+      "volume": 0.420446
+    },
+    {
+      "step": 639,
+      "compliance": 854.8625,
+      "loss": 1043.1295,
+      "volume": 0.417954
+    },
+    {
+      "step": 668,
+      "compliance": 831.6959,
+      "loss": 1014.8762,
+      "volume": 0.414958
+    },
+    {
+      "step": 697,
+      "compliance": 808.1381,
+      "loss": 984.8906,
+      "volume": 0.411157
+    },
+    {
+      "step": 726,
+      "compliance": 784.0792,
+      "loss": 952.6442,
+      "volume": 0.406293
+    },
+    {
+      "step": 755,
+      "compliance": 759.2257,
+      "loss": 917.6436,
+      "volume": 0.400226
+    },
+    {
+      "step": 784,
+      "compliance": 733.8769,
+      "loss": 879.4661,
+      "volume": 0.392498
+    },
+    {
+      "step": 813,
+      "compliance": 707.8414,
+      "loss": 837.2392,
+      "volume": 0.382649
+    },
+    {
+      "step": 842,
+      "compliance": 680.1219,
+      "loss": 791.348,
+      "volume": 0.371468
+    },
+    {
+      "step": 871,
+      "compliance": 651.8107,
+      "loss": 745.4839,
+      "volume": 0.360539
+    },
+    {
+      "step": 900,
+      "compliance": 626.5535,
+      "loss": 701.5388,
+      "volume": 0.348761
+    },
+    {
+      "step": 929,
+      "compliance": 603.3486,
+      "loss": 658.1312,
+      "volume": 0.335863
+    },
+    {
+      "step": 958,
+      "compliance": 579.517,
+      "loss": 615.2313,
+      "volume": 0.323528
+    },
+    {
+      "step": 987,
+      "compliance": 555.4099,
+      "loss": 575.6291,
+      "volume": 0.313389
+    },
+    {
+      "step": 1000,
+      "compliance": 545.4563,
+      "loss": 560.2186,
+      "volume": 0.309793
+    },
+    {
+      "step": 1016,
+      "compliance": 534.1379,
+      "loss": 543.2887,
+      "volume": 0.306082
+    },
+    {
+      "step": 1045,
+      "compliance": 516.8145,
+      "loss": 517.307,
+      "volume": 0.300328
+    },
+    {
+      "step": 1074,
+      "compliance": 488.9778,
+      "loss": 489.7636,
+      "volume": 0.300524
+    },
+    {
+      "step": 1103,
+      "compliance": 465.1392,
+      "loss": 467.3846,
+      "volume": 0.301496
+    },
+    {
+      "step": 1132,
+      "compliance": 450.3133,
+      "loss": 451.0361,
+      "volume": 0.300482
+    },
+    {
+      "step": 1161,
+      "compliance": 436.0897,
+      "loss": 436.7748,
+      "volume": 0.300457
+    },
+    {
+      "step": 1190,
+      "compliance": 424.9549,
+      "loss": 424.977,
+      "volume": 0.300015
+    },
+    {
+      "step": 1219,
+      "compliance": 414.1311,
+      "loss": 414.3872,
+      "volume": 0.300171
+    },
+    {
+      "step": 1248,
+      "compliance": 404.9781,
+      "loss": 405.2091,
+      "volume": 0.300154
+    },
+    {
+      "step": 1277,
+      "compliance": 397.037,
+      "loss": 397.0985,
+      "volume": 0.300041
+    },
+    {
+      "step": 1306,
+      "compliance": 389.826,
+      "loss": 389.826,
+      "volume": 0.299981
+    },
+    {
+      "step": 1335,
+      "compliance": 382.1729,
+      "loss": 382.9856,
+      "volume": 0.300542
+    },
+    {
+      "step": 1364,
+      "compliance": 376.9951,
+      "loss": 377.1594,
+      "volume": 0.30011
+    },
+    {
+      "step": 1393,
+      "compliance": 371.7398,
+      "loss": 371.7398,
+      "volume": 0.299972
+    },
+    {
+      "step": 1422,
+      "compliance": 366.5293,
+      "loss": 366.6299,
+      "volume": 0.300067
+    },
+    {
+      "step": 1451,
+      "compliance": 361.8248,
+      "loss": 362.0517,
+      "volume": 0.300151
+    },
+    {
+      "step": 1480,
+      "compliance": 358.236,
+      "loss": 358.236,
+      "volume": 0.299853
+    },
+    {
+      "step": 1500,
+      "compliance": 355.1679,
+      "loss": 355.3507,
+      "volume": 0.300122
+    },
+    {
+      "step": 1509,
+      "compliance": 354.0307,
+      "loss": 354.2229,
+      "volume": 0.300128
+    },
+    {
+      "step": 1538,
+      "compliance": 350.2364,
+      "loss": 350.7379,
+      "volume": 0.300334
+    },
+    {
+      "step": 1567,
+      "compliance": 347.6336,
+      "loss": 347.6336,
+      "volume": 0.299956
+    },
+    {
+      "step": 1596,
+      "compliance": 344.6956,
+      "loss": 344.6956,
+      "volume": 0.299912
+    },
+    {
+      "step": 1625,
+      "compliance": 341.9259,
+      "loss": 341.9259,
+      "volume": 0.299882
+    },
+    {
+      "step": 1654,
+      "compliance": 338.9632,
+      "loss": 339.1087,
+      "volume": 0.300097
+    },
+    {
+      "step": 1683,
+      "compliance": 336.6972,
+      "loss": 336.6972,
+      "volume": 0.29999
+    },
+    {
+      "step": 1712,
+      "compliance": 334.7467,
+      "loss": 334.7467,
+      "volume": 0.299779
+    },
+    {
+      "step": 1741,
+      "compliance": 331.9793,
+      "loss": 332.2669,
+      "volume": 0.300192
+    },
+    {
+      "step": 1770,
+      "compliance": 330.2006,
+      "loss": 330.2269,
+      "volume": 0.300018
+    },
+    {
+      "step": 1799,
+      "compliance": 328.2182,
+      "loss": 328.2913,
+      "volume": 0.300049
+    },
+    {
+      "step": 1828,
+      "compliance": 326.4308,
+      "loss": 326.4731,
+      "volume": 0.300028
+    },
+    {
+      "step": 1857,
+      "compliance": 324.7838,
+      "loss": 324.7838,
+      "volume": 0.299996
+    },
+    {
+      "step": 1886,
+      "compliance": 323.4513,
+      "loss": 323.4513,
+      "volume": 0.299814
+    },
+    {
+      "step": 1915,
+      "compliance": 321.4278,
+      "loss": 321.7254,
+      "volume": 0.300198
+    },
+    {
+      "step": 1944,
+      "compliance": 320.3179,
+      "loss": 320.3179,
+      "volume": 0.299999
+    },
+    {
+      "step": 1973,
+      "compliance": 319.3996,
+      "loss": 319.3996,
+      "volume": 0.299723
+    },
+    {
+      "step": 2000,
+      "compliance": 318.1959,
+      "loss": 318.1959,
+      "volume": 0.299762
+    },
+    {
+      "step": 2002,
+      "compliance": 317.8852,
+      "loss": 317.8852,
+      "volume": 0.299928
+    },
+    {
+      "step": 2031,
+      "compliance": 316.476,
+      "loss": 316.6331,
+      "volume": 0.300105
+    },
+    {
+      "step": 2060,
+      "compliance": 315.4217,
+      "loss": 315.507,
+      "volume": 0.300057
+    },
+    {
+      "step": 2089,
+      "compliance": 314.4312,
+      "loss": 314.4312,
+      "volume": 0.299987
+    },
+    {
+      "step": 2118,
+      "compliance": 313.323,
+      "loss": 313.3728,
+      "volume": 0.300033
+    },
+    {
+      "step": 2147,
+      "compliance": 312.3881,
+      "loss": 312.3881,
+      "volume": 0.299981
+    },
+    {
+      "step": 2176,
+      "compliance": 311.3719,
+      "loss": 311.4218,
+      "volume": 0.300033
+    },
+    {
+      "step": 2205,
+      "compliance": 310.6772,
+      "loss": 310.6772,
+      "volume": 0.299873
+    },
+    {
+      "step": 2234,
+      "compliance": 309.683,
+      "loss": 309.683,
+      "volume": 0.299972
+    },
+    {
+      "step": 2263,
+      "compliance": 308.8136,
+      "loss": 308.8247,
+      "volume": 0.300007
+    },
+    {
+      "step": 2292,
+      "compliance": 308.2348,
+      "loss": 308.2348,
+      "volume": 0.299847
+    },
+    {
+      "step": 2321,
+      "compliance": 307.3195,
+      "loss": 307.3195,
+      "volume": 0.29998
+    },
+    {
+      "step": 2350,
+      "compliance": 306.7022,
+      "loss": 306.7022,
+      "volume": 0.299905
+    },
+    {
+      "step": 2379,
+      "compliance": 305.864,
+      "loss": 305.9067,
+      "volume": 0.300028
+    },
+    {
+      "step": 2408,
+      "compliance": 305.3107,
+      "loss": 305.3107,
+      "volume": 0.299948
+    },
+    {
+      "step": 2437,
+      "compliance": 304.4521,
+      "loss": 304.655,
+      "volume": 0.300135
+    },
+    {
+      "step": 2466,
+      "compliance": 304.0913,
+      "loss": 304.0913,
+      "volume": 0.29994
+    },
+    {
+      "step": 2495,
+      "compliance": 303.2891,
+      "loss": 303.4731,
+      "volume": 0.300123
+    },
+    {
+      "step": 2500,
+      "compliance": 303.5258,
+      "loss": 303.5258,
+      "volume": 0.29985
+    },
+    {
+      "step": 2524,
+      "compliance": 302.983,
+      "loss": 302.983,
+      "volume": 0.299918
+    },
+    {
+      "step": 2553,
+      "compliance": 302.3264,
+      "loss": 302.3521,
+      "volume": 0.300017
+    },
+    {
+      "step": 2582,
+      "compliance": 301.8872,
+      "loss": 301.8872,
+      "volume": 0.299953
+    },
+    {
+      "step": 2611,
+      "compliance": 301.3917,
+      "loss": 301.3917,
+      "volume": 0.29995
+    },
+    {
+      "step": 2640,
+      "compliance": 300.9042,
+      "loss": 300.9042,
+      "volume": 0.299955
+    },
+    {
+      "step": 2669,
+      "compliance": 300.3536,
+      "loss": 300.3892,
+      "volume": 0.300024
+    },
+    {
+      "step": 2698,
+      "compliance": 299.9023,
+      "loss": 299.9373,
+      "volume": 0.300023
+    },
+    {
+      "step": 2727,
+      "compliance": 299.4979,
+      "loss": 299.4979,
+      "volume": 0.299996
+    },
+    {
+      "step": 2756,
+      "compliance": 298.9585,
+      "loss": 299.0975,
+      "volume": 0.300093
+    },
+    {
+      "step": 2785,
+      "compliance": 298.6739,
+      "loss": 298.6739,
+      "volume": 0.299985
+    },
+    {
+      "step": 2814,
+      "compliance": 298.2747,
+      "loss": 298.2747,
+      "volume": 0.299986
+    },
+    {
+      "step": 2843,
+      "compliance": 297.8608,
+      "loss": 297.8743,
+      "volume": 0.300009
+    },
+    {
+      "step": 2872,
+      "compliance": 297.6197,
+      "loss": 297.6197,
+      "volume": 0.299893
+    },
+    {
+      "step": 2901,
+      "compliance": 297.0652,
+      "loss": 297.1492,
+      "volume": 0.300056
+    },
+    {
+      "step": 2930,
+      "compliance": 296.8122,
+      "loss": 296.8122,
+      "volume": 0.299966
+    },
+    {
+      "step": 2959,
+      "compliance": 296.3771,
+      "loss": 296.439,
+      "volume": 0.300041
+    },
+    {
+      "step": 2988,
+      "compliance": 296.1507,
+      "loss": 296.1507,
+      "volume": 0.299941
+    },
+    {
+      "step": 3000,
+      "compliance": 295.9051,
+      "loss": 295.9563,
+      "volume": 0.300034
+    },
+    {
+      "step": 3017,
+      "compliance": 295.9062,
+      "loss": 295.9062,
+      "volume": 0.299862
+    },
+    {
+      "step": 3046,
+      "compliance": 295.4623,
+      "loss": 295.4623,
+      "volume": 0.299965
+    },
+    {
+      "step": 3075,
+      "compliance": 295.1949,
+      "loss": 295.1949,
+      "volume": 0.299919
+    },
+    {
+      "step": 3104,
+      "compliance": 294.711,
+      "loss": 294.8212,
+      "volume": 0.300073
+    },
+    {
+      "step": 3133,
+      "compliance": 294.6393,
+      "loss": 294.6393,
+      "volume": 0.299871
+    },
+    {
+      "step": 3162,
+      "compliance": 294.1953,
+      "loss": 294.2093,
+      "volume": 0.300009
+    },
+    {
+      "step": 3191,
+      "compliance": 294.0428,
+      "loss": 294.0428,
+      "volume": 0.299897
+    },
+    {
+      "step": 3220,
+      "compliance": 293.7317,
+      "loss": 293.7317,
+      "volume": 0.299933
+    },
+    {
+      "step": 3249,
+      "compliance": 293.3824,
+      "loss": 293.4003,
+      "volume": 0.300012
+    },
+    {
+      "step": 3278,
+      "compliance": 293.1353,
+      "loss": 293.1429,
+      "volume": 0.300005
+    },
+    {
+      "step": 3307,
+      "compliance": 292.8722,
+      "loss": 292.8989,
+      "volume": 0.300018
+    },
+    {
+      "step": 3336,
+      "compliance": 292.577,
+      "loss": 292.6732,
+      "volume": 0.300064
+    },
+    {
+      "step": 3365,
+      "compliance": 292.4533,
+      "loss": 292.4533,
+      "volume": 0.299957
+    },
+    {
+      "step": 3394,
+      "compliance": 292.1237,
+      "loss": 292.1893,
+      "volume": 0.300044
+    },
+    {
+      "step": 3423,
+      "compliance": 291.9661,
+      "loss": 291.9661,
+      "volume": 0.299975
+    },
+    {
+      "step": 3452,
+      "compliance": 291.6351,
+      "loss": 291.7403,
+      "volume": 0.30007
+    },
+    {
+      "step": 3481,
+      "compliance": 291.4613,
+      "loss": 291.4984,
+      "volume": 0.300025
+    },
+    {
+      "step": 3500,
+      "compliance": 291.4638,
+      "loss": 291.4638,
+      "volume": 0.299891
+    },
+    {
+      "step": 3510,
+      "compliance": 291.2732,
+      "loss": 291.2732,
+      "volume": 0.3
+    },
+    {
+      "step": 3539,
+      "compliance": 291.0693,
+      "loss": 291.0693,
+      "volume": 0.299996
+    },
+    {
+      "step": 3568,
+      "compliance": 290.8441,
+      "loss": 290.87,
+      "volume": 0.300017
+    },
+    {
+      "step": 3597,
+      "compliance": 290.8095,
+      "loss": 290.8095,
+      "volume": 0.299866
+    },
+    {
+      "step": 3626,
+      "compliance": 290.5984,
+      "loss": 290.5984,
+      "volume": 0.299884
+    },
+    {
+      "step": 3655,
+      "compliance": 290.362,
+      "loss": 290.362,
+      "volume": 0.299932
+    },
+    {
+      "step": 3684,
+      "compliance": 290.2931,
+      "loss": 290.2931,
+      "volume": 0.299829
+    },
+    {
+      "step": 3713,
+      "compliance": 289.8572,
+      "loss": 289.9675,
+      "volume": 0.300074
+    },
+    {
+      "step": 3742,
+      "compliance": 289.8281,
+      "loss": 289.8281,
+      "volume": 0.29994
+    },
+    {
+      "step": 3771,
+      "compliance": 289.6031,
+      "loss": 289.6031,
+      "volume": 0.299995
+    },
+    {
+      "step": 3800,
+      "compliance": 289.5125,
+      "loss": 289.5125,
+      "volume": 0.299927
+    },
+    {
+      "step": 3829,
+      "compliance": 289.3594,
+      "loss": 289.3594,
+      "volume": 0.299923
+    },
+    {
+      "step": 3858,
+      "compliance": 289.0619,
+      "loss": 289.1525,
+      "volume": 0.300061
+    },
+    {
+      "step": 3887,
+      "compliance": 289.1731,
+      "loss": 289.1731,
+      "volume": 0.299813
+    },
+    {
+      "step": 3916,
+      "compliance": 288.8795,
+      "loss": 288.8795,
+      "volume": 0.299952
+    },
+    {
+      "step": 3945,
+      "compliance": 288.7491,
+      "loss": 288.7491,
+      "volume": 0.29994
+    },
+    {
+      "step": 3974,
+      "compliance": 288.5573,
+      "loss": 288.5573,
+      "volume": 0.29999
+    },
+    {
+      "step": 4000,
+      "compliance": 288.406,
+      "loss": 288.4324,
+      "volume": 0.300018
+    },
+    {
+      "step": 4003,
+      "compliance": 288.437,
+      "loss": 288.437,
+      "volume": 0.299974
+    },
+    {
+      "step": 4032,
+      "compliance": 288.1879,
+      "loss": 288.3164,
+      "volume": 0.300086
+    },
+    {
+      "step": 4061,
+      "compliance": 288.1539,
+      "loss": 288.1539,
+      "volume": 0.299993
+    },
+    {
+      "step": 4090,
+      "compliance": 287.9924,
+      "loss": 288.0305,
+      "volume": 0.300026
+    },
+    {
+      "step": 4119,
+      "compliance": 287.8506,
+      "loss": 287.9122,
+      "volume": 0.300041
+    },
+    {
+      "step": 4148,
+      "compliance": 287.7728,
+      "loss": 287.7728,
+      "volume": 0.299998
+    },
+    {
+      "step": 4177,
+      "compliance": 287.7057,
+      "loss": 287.7057,
+      "volume": 0.299946
+    },
+    {
+      "step": 4206,
+      "compliance": 287.6154,
+      "loss": 287.6154,
+      "volume": 0.299919
+    },
+    {
+      "step": 4235,
+      "compliance": 287.5355,
+      "loss": 287.5355,
+      "volume": 0.299885
+    },
+    {
+      "step": 4264,
+      "compliance": 287.2304,
+      "loss": 287.3348,
+      "volume": 0.30007
+    },
+    {
+      "step": 4293,
+      "compliance": 287.1926,
+      "loss": 287.1926,
+      "volume": 0.299998
+    },
+    {
+      "step": 4322,
+      "compliance": 287.0774,
+      "loss": 287.0811,
+      "volume": 0.300003
+    },
+    {
+      "step": 4351,
+      "compliance": 286.9625,
+      "loss": 286.9759,
+      "volume": 0.300009
+    },
+    {
+      "step": 4380,
+      "compliance": 286.8587,
+      "loss": 286.8687,
+      "volume": 0.300007
+    },
+    {
+      "step": 4409,
+      "compliance": 286.7631,
+      "loss": 286.7631,
+      "volume": 0.299999
+    },
+    {
+      "step": 4438,
+      "compliance": 286.6932,
+      "loss": 286.6932,
+      "volume": 0.299968
+    },
+    {
+      "step": 4467,
+      "compliance": 286.6165,
+      "loss": 286.6165,
+      "volume": 0.299945
+    },
+    {
+      "step": 4496,
+      "compliance": 286.4594,
+      "loss": 286.4636,
+      "volume": 0.300003
+    },
+    {
+      "step": 4500,
+      "compliance": 286.4536,
+      "loss": 286.4536,
+      "volume": 0.299996
+    },
+    {
+      "step": 4525,
+      "compliance": 286.3759,
+      "loss": 286.3759,
+      "volume": 0.299991
+    },
+    {
+      "step": 4554,
+      "compliance": 286.3092,
+      "loss": 286.3092,
+      "volume": 0.299964
+    },
+    {
+      "step": 4583,
+      "compliance": 286.2527,
+      "loss": 286.2527,
+      "volume": 0.299929
+    },
+    {
+      "step": 4612,
+      "compliance": 286.1462,
+      "loss": 286.1462,
+      "volume": 0.299945
+    },
+    {
+      "step": 4641,
+      "compliance": 285.952,
+      "loss": 286.0232,
+      "volume": 0.300048
+    },
+    {
+      "step": 4670,
+      "compliance": 286.0025,
+      "loss": 286.0025,
+      "volume": 0.299913
+    },
+    {
+      "step": 4699,
+      "compliance": 285.8709,
+      "loss": 285.8709,
+      "volume": 0.299957
+    },
+    {
+      "step": 4728,
+      "compliance": 285.8399,
+      "loss": 285.8399,
+      "volume": 0.299905
+    },
+    {
+      "step": 4757,
+      "compliance": 285.6497,
+      "loss": 285.6649,
+      "volume": 0.30001
+    },
+    {
+      "step": 4786,
+      "compliance": 285.6057,
+      "loss": 285.6057,
+      "volume": 0.299973
+    },
+    {
+      "step": 4815,
+      "compliance": 285.5203,
+      "loss": 285.5203,
+      "volume": 0.299978
+    },
+    {
+      "step": 4844,
+      "compliance": 285.5055,
+      "loss": 285.5055,
+      "volume": 0.299916
+    },
+    {
+      "step": 4873,
+      "compliance": 285.4752,
+      "loss": 285.4752,
+      "volume": 0.29987
+    },
+    {
+      "step": 4902,
+      "compliance": 285.2661,
+      "loss": 285.2661,
+      "volume": 0.299999
+    },
+    {
+      "step": 4931,
+      "compliance": 285.2485,
+      "loss": 285.2485,
+      "volume": 0.299941
+    },
+    {
+      "step": 4960,
+      "compliance": 285.1281,
+      "loss": 285.1281,
+      "volume": 0.299985
+    },
+    {
+      "step": 4989,
+      "compliance": 285.0768,
+      "loss": 285.0768,
+      "volume": 0.299962
+    },
+    {
+      "step": 5000,
+      "compliance": 284.9416,
+      "loss": 285.0447,
+      "volume": 0.300069
+    }
+  ]
+}
