@@ -1,7 +1,6 @@
-import { initAct1 } from "./act1-problem.js";
-import { initAct2 } from "./act2-fourier.js";
-import { initAct3 } from "./act3-upsampling.js";
-import { initAct4 } from "./act4-3d.js";
+import { createScrolly } from "./scrolly.js";
+import { createStageController } from "./stage.js";
+import { initAppendix } from "./appendix.js";
 
 const DATA_ROOT = "data/v1";
 
@@ -13,7 +12,7 @@ function initTheme() {
 
   const apply = (mode) => {
     document.documentElement.setAttribute("data-theme", mode);
-    btn.textContent = mode === "dark" ? "☀ Light" : "☾ Dark";
+    btn.textContent = mode === "dark" ? "Light" : "Dark";
     localStorage.setItem("endr-theme", mode);
   };
 
@@ -21,30 +20,6 @@ function initTheme() {
   btn.addEventListener("click", () => {
     theme = theme === "dark" ? "light" : "dark";
     apply(theme);
-    window.dispatchEvent(new CustomEvent("endr-theme-change", { detail: theme }));
-  });
-}
-
-function initDepthControl() {
-  const bar = document.getElementById("depth-selector");
-  if (!bar) return;
-  const buttons = Array.from(bar.querySelectorAll("button[data-depth]"));
-  const drawers = Array.from(document.querySelectorAll("details.expert-drawer"));
-
-  const applyDepth = (depth) => {
-    buttons.forEach((btn) => {
-      const active = btn.dataset.depth === depth;
-      btn.classList.toggle("active", active);
-      btn.setAttribute("aria-selected", String(active));
-    });
-    drawers.forEach((drawer) => {
-      drawer.open = depth === "expert";
-    });
-    document.documentElement.setAttribute("data-depth", depth);
-  };
-
-  buttons.forEach((btn) => {
-    btn.addEventListener("click", () => applyDepth(btn.dataset.depth));
   });
 }
 
@@ -55,7 +30,7 @@ function initBibtexCopy() {
   btn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(pre.textContent.trim());
-      btn.textContent = "Copied ✓";
+      btn.textContent = "Copied";
       setTimeout(() => { btn.textContent = "Copy BibTeX"; }, 1800);
     } catch {
       btn.textContent = "Select & Copy";
@@ -63,26 +38,49 @@ function initBibtexCopy() {
   });
 }
 
+function initKatexIfLoaded() {
+  const tryRender = () => {
+    if (typeof window.renderMathInElement === "function") {
+      window.renderMathInElement(document.body, {
+        delimiters: [
+          { left: "\\(", right: "\\)", display: false },
+          { left: "\\[", right: "\\]", display: true },
+        ],
+        throwOnError: false,
+      });
+    }
+  };
+  if (document.readyState === "complete") {
+    tryRender();
+  } else {
+    window.addEventListener("load", tryRender, { once: true });
+  }
+}
+
 async function bootstrap() {
   initTheme();
-  initDepthControl();
   initBibtexCopy();
-  initAct1();
+  initKatexIfLoaded();
 
   try {
     const resp = await fetch(`${DATA_ROOT}/manifest.json`, { cache: "no-cache" });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const manifest = await resp.json();
 
-    initAct2(manifest, DATA_ROOT);
-    initAct3(manifest, DATA_ROOT);
-    initAct4(manifest, DATA_ROOT);
+    const stage = createStageController(manifest, DATA_ROOT);
+    stage.setChapter(0);
+
+    createScrolly({
+      stepSelector: ".story-step",
+      offset: 0.45,
+      onStepEnter: ({ chapter }) => {
+        stage.setChapter(Number(chapter));
+      },
+    });
+
+    initAppendix(manifest, DATA_ROOT);
   } catch (err) {
     console.error("Failed to load manifest.json:", err);
-    const note = document.getElementById("act2-sweep-note");
-    if (note) {
-      note.textContent = "Could not fetch data/v1/manifest.json. Serve this directory via `python3 -m http.server` rather than file://.";
-    }
   }
 }
 
