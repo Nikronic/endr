@@ -1,7 +1,7 @@
 /**
  * Unified Choreographed Visual Stage for ENDR (Chapters 01 – 06)
- * One sticky stage smoothly transitions across all six conceptual beats so the
- * causal mechanics are readable purely visually—without competing panels.
+ * Showcases PDE-constrained inverse neural physical design via verified
+ * structural topology optimization runs.
  */
 
 import {
@@ -13,30 +13,23 @@ import {
 } from "./canvas-utils.js";
 
 const CHAPTER_TITLES = [
-  "01 · Classical Voxel Mesh Scaling",
-  "02 · Differentiable Physics Loop",
-  "03 · Locking Training Mesh & Compute",
-  "04 · Frequency Control on Locked Mesh",
-  "05 · Zero-Shot Neural Super-Resolution",
-  "06 · Quantitative Fine-Mesh Validation",
+  "01 · Mesh-Based Optimization",
+  "02 · Differentiable Physics-Based Simulation",
+  "03 · Locking to a Coarse Mesh Budget",
+  "04 · Frequency Tuning (σ) for Design Control",
+  "05 · Physics-Informed Zero-Shot Neural Upsampling",
+  "06 · Fine-Mesh Physical Validation",
 ];
 
-function fmtTime(sec) {
-  if (sec >= 60) {
-    return `${(sec / 60).toFixed(1)} min`;
-  }
-  return `${sec.toFixed(1)} s`;
-}
-
 /**
- * Draw the top visual pipeline schematic. Designed to convey system structure,
- * padlocks (locked coarse mesh & fixed MLP weights), live sine-wave frequency σ,
- * and plugged vs. unplugged FEM purely through visual symbols.
+ * Draw the top visual architecture schematic using consistent physical-simulation
+ * terminology, padlocks on the coarse mesh, live Fourier sine wave, and
+ * plugged vs. disconnected simulation state.
  */
 function renderArchSchematic(svg, { chapter, sigma = 6, voxelCells = "90×30", hypGrid = "300×100", hypOver = false }) {
   if (!svg) return;
 
-  // Chapter 0: Classical discrete voxel grid -> FEM loop
+  // Chapter 0: Classical discrete grid coupled directly to physical simulation
   if (chapter === 0) {
     const danger = voxelCells === "900×300";
     const stroke = danger ? "var(--danger)" : "var(--accent)";
@@ -46,35 +39,32 @@ function renderArchSchematic(svg, { chapter, sigma = 6, voxelCells = "90×30", h
           <path d="M 0 1 L 10 5 L 0 9 z" fill="${stroke}" />
         </marker>
       </defs>
-      <!-- Discrete Voxel Grid Box -->
       <rect x="18" y="14" width="230" height="58" rx="8" fill="var(--surface)" stroke="${stroke}" stroke-width="1.8" />
-      <!-- Mini pixel matrix icon -->
       <g stroke="${stroke}" stroke-width="0.9" fill="none" opacity="0.65">
         <rect x="30" y="25" width="36" height="36" />
         <line x1="42" y1="25" x2="42" y2="61" /><line x1="54" y1="25" x2="54" y2="61" />
         <line x1="30" y1="37" x2="66" y2="37" /><line x1="30" y1="49" x2="66" y2="49" />
       </g>
-      <text x="80" y="39" font-size="11.5" font-weight="700" fill="var(--ink)">Discrete Voxel Grid ρ</text>
-      <text x="80" y="56" font-size="10.5" font-family="var(--font-mono)" fill="${stroke}">1 var / cell · ${voxelCells}</text>
+      <text x="80" y="39" font-size="11.5" font-weight="700" fill="var(--ink)">Discrete Mesh Field ρ</text>
+      <text x="80" y="56" font-size="10.2" font-family="var(--font-mono)" fill="${stroke}">1 var / cell · ${voxelCells}</text>
 
       <line x1="252" y1="43" x2="366" y2="43" stroke="${stroke}" stroke-width="2" class="wire-live" marker-end="url(#arr-a)" />
 
-      <!-- FEM Solver Box -->
       <rect x="372" y="14" width="288" height="58" rx="8" fill="var(--surface)" stroke="${stroke}" stroke-width="1.8" />
-      <text x="516" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Mesh-Based FEM Solver  K(ρ)u = f</text>
-      <text x="516" y="56" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--muted)">${danger ? "270,000 cells × 2,824 solves → 50.8 min" : "Cost & memory scale directly with mesh"}</text>
+      <text x="516" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Mesh-Based Physical Simulation</text>
+      <text x="516" y="56" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--muted)">${danger ? "9× elements · ~8× 5k-step cost (stalled)" : "Computational & memory cost scale with mesh"}</text>
     `;
     return;
   }
 
-  // Chapters 1..5: Coordinate Neural Field Pipeline
+  // Chapters 1..5: Coordinate Neural Field + Differentiable Physics-Based Simulation
   const locked = chapter >= 2;
-  const femUnplugged = chapter === 4;
-  const femValidation = chapter === 5;
+  const simDisconnected = chapter === 4;
+  const simValidation = chapter === 5;
   const fourierFocus = chapter === 3 || chapter === 4;
-  const femOverload = chapter === 2 && hypOver;
+  const overload = chapter === 2 && hypOver;
 
-  // Live miniature sine wave path whose spatial frequency visibly increases with sigma
+  // Miniature sine wave whose spatial frequency tightens live with sigma
   const freq = Math.max(1.2, Math.min(7.5, sigma * 0.52));
   let waveD = "";
   for (let i = 0; i <= 48; i++) {
@@ -85,17 +75,17 @@ function renderArchSchematic(svg, { chapter, sigma = 6, voxelCells = "90×30", h
   }
 
   const coordLabel = chapter === 4
-    ? (sigma >= 12 ? "900×300 query" : sigma >= 7 ? "675×225 query" : "375×125 query")
-    : (chapter === 2 ? `${hypGrid} mesh` : "300×100 mesh");
+    ? (sigma >= 12 ? "900×300 (9×)" : sigma >= 7 ? "675×225 (5×)" : "375×125 (1.6×)")
+    : (chapter === 2 ? `${hypGrid} grid` : "300×100 grid");
 
-  const mlpStroke = femOverload ? "var(--danger)" : "var(--accent)";
-  const mlpSub = femUnplugged
-    ? "no_grad · Low RAM"
-    : (femOverload
-      ? (hypGrid === "450×150" ? "1.33 GiB GPU graph" : "~5.4 GiB GPU graph")
-      : "0.58 GiB GPU graph");
-  const femStroke = femOverload ? "var(--danger)" : (femUnplugged ? "var(--border-strong)" : "var(--accent)");
-  const femOpacity = femUnplugged ? "0.34" : "1";
+  const mlpStroke = overload ? "var(--danger)" : "var(--accent)";
+  const mlpSub = simDisconnected
+    ? "no_grad · <1.5% cost"
+    : (overload
+      ? (hypGrid === "450×150" ? "2.3× GPU graph" : "~9× GPU graph")
+      : "1× coarse graph");
+  const simStroke = overload ? "var(--danger)" : (simDisconnected ? "var(--border-strong)" : "var(--accent)");
+  const simOpacity = simDisconnected ? "0.34" : "1";
 
   svg.innerHTML = `
     <defs>
@@ -107,38 +97,37 @@ function renderArchSchematic(svg, { chapter, sigma = 6, voxelCells = "90×30", h
       </marker>
     </defs>
 
-    <!-- 1. Coordinates -->
-    <rect x="8" y="12" width="132" height="56" rx="7" fill="var(--surface)" stroke="${femOverload ? "var(--danger)" : "var(--border-strong)"}" stroke-width="1.6" />
-    <text x="74" y="33" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">Coords (x, y) ${locked && !femOverload && chapter !== 4 ? "🔒" : ""}</text>
-    <text x="74" y="52" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="${femOverload ? "var(--danger)" : "var(--accent)"}">${coordLabel}</text>
+    <!-- 1. Spatial Coordinates -->
+    <rect x="8" y="12" width="132" height="56" rx="7" fill="var(--surface)" stroke="${overload ? "var(--danger)" : "var(--border-strong)"}" stroke-width="1.6" />
+    <text x="74" y="33" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">Coords (x, y) ${locked && !overload && chapter !== 4 ? "🔒" : ""}</text>
+    <text x="74" y="52" text-anchor="middle" font-size="9.8" font-family="var(--font-mono)" fill="${overload ? "var(--danger)" : "var(--accent)"}">${coordLabel}</text>
 
     <line x1="142" y1="40" x2="164" y2="40" stroke="var(--accent)" stroke-width="1.8" class="wire-live" marker-end="url(#arr-t)" />
 
-    <!-- 2. Fourier Layer (with live visual sine wave!) -->
+    <!-- 2. Fourier Feature Inductive Bias -->
     <rect x="168" y="10" width="136" height="60" rx="7" fill="${fourierFocus ? "var(--accent-warm-soft)" : "var(--surface)"}" stroke="${fourierFocus ? "var(--accent-warm)" : "var(--accent)"}" stroke-width="${fourierFocus ? "2.3" : "1.6"}" />
     <text x="236" y="29" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">Fourier γ_σ  (σ=${sigma})</text>
     <path d="${waveD}" fill="none" stroke="${fourierFocus ? "var(--accent-warm)" : "var(--accent)"}" stroke-width="1.7" />
 
     <line x1="306" y1="40" x2="328" y2="40" stroke="var(--accent)" stroke-width="1.8" class="wire-live" marker-end="url(#arr-t)" />
 
-    <!-- 3. Coordinate MLP (weights + per-cell GPU autograd graph!) -->
+    <!-- 3. Neural Field MLP -->
     <rect x="332" y="12" width="142" height="56" rx="7" fill="var(--surface)" stroke="${mlpStroke}" stroke-width="1.6" />
-    <text x="403" y="33" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">MLP θ ${locked && !femOverload ? "🔒" : ""}</text>
-    <text x="403" y="52" text-anchor="middle" font-size="9.6" font-family="var(--font-mono)" fill="${femOverload ? "var(--danger)" : "var(--muted)"}">${mlpSub}</text>
+    <text x="403" y="33" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">Neural Field θ ${locked && !overload ? "🔒" : ""}</text>
+    <text x="403" y="52" text-anchor="middle" font-size="9.5" font-family="var(--font-mono)" fill="${overload ? "var(--danger)" : "var(--muted)"}">${mlpSub}</text>
 
-    <line x1="476" y1="40" x2="504" y2="40" stroke="${femUnplugged ? "var(--border-strong)" : "var(--accent)"}" stroke-width="1.8" ${femUnplugged ? 'stroke-dasharray="3 3"' : 'class="wire-live" marker-end="url(#arr-t)"'} />
+    <line x1="476" y1="40" x2="504" y2="40" stroke="${simDisconnected ? "var(--border-strong)" : "var(--accent)"}" stroke-width="1.8" ${simDisconnected ? 'stroke-dasharray="3 3"' : 'class="wire-live" marker-end="url(#arr-t)"'} />
 
-    <!-- 4. Differentiable FEM Solver -->
-    <g opacity="${femOpacity}">
-      <rect x="508" y="12" width="164" height="56" rx="7" fill="var(--surface)" stroke="${femStroke}" stroke-width="1.6" ${femUnplugged ? 'stroke-dasharray="4 3"' : ""} />
-      <text x="590" y="33" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">${femValidation ? "Fine FEM Check" : "Differentiable FEM"}</text>
-      <text x="590" y="52" text-anchor="middle" font-size="9.5" font-family="var(--font-mono)" fill="${femOverload ? "var(--danger)" : "var(--muted)"}">${femUnplugged ? "Unplugged (0 solves)" : (femValidation ? "0.30% ΔJ verified" : (femOverload ? "Exceeds laptop RAM" : "Adjoint ∂J/∂ρ"))}</text>
+    <!-- 4. Differentiable Physical Simulation -->
+    <g opacity="${simOpacity}">
+      <rect x="508" y="12" width="164" height="56" rx="7" fill="var(--surface)" stroke="${simStroke}" stroke-width="1.6" ${simDisconnected ? 'stroke-dasharray="4 3"' : ""} />
+      <text x="590" y="33" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--ink)">${simValidation ? "Fine Simulation Check" : "Physical Simulation"}</text>
+      <text x="590" y="52" text-anchor="middle" font-size="9.3" font-family="var(--font-mono)" fill="${overload ? "var(--danger)" : "var(--muted)"}">${simDisconnected ? "Disconnected (0 runs)" : (simValidation ? "0.30% ΔJ verified" : (overload ? "Exceeds laptop budget" : "Differentiable ∂J/∂ρ"))}</text>
     </g>
 
-    ${!femUnplugged && !femValidation ? `
-      <!-- Gradient Backprop Feedback Wire -->
+    ${!simDisconnected && !simValidation ? `
       <path d="M 590 68 L 590 80 L 403 80 L 403 70" fill="none" stroke="var(--accent-warm)" stroke-width="1.6" class="wire-live" marker-end="url(#arr-w)" />
-      <text x="496" y="77" text-anchor="middle" font-size="8.8" font-family="var(--font-mono)" fill="var(--accent-warm)">∇_θ J</text>
+      <text x="496" y="77" text-anchor="middle" font-size="8.8" font-family="var(--font-mono)" fill="var(--accent-warm)">Adjoint ∇_θ J</text>
     ` : ""}
   `;
 }
@@ -182,7 +171,7 @@ function renderFig5MiniSvg(svg, models, activeSigma) {
   const xOf = (i) => pad.l + (pw * i) / Math.max(1, grids.length - 1);
   const yOf = (v) => pad.t + ph - (Math.min(v, 32) / 32) * ph;
 
-  let html = `<text x="${pad.l}" y="12" font-size="10" font-family="var(--font-mono)" fill="var(--ink-secondary)">Paper Fig. 5 · Fine-Mesh Compliance Change J_diff across Target Grids (★ = natural optimum)</text>`;
+  let html = `<text x="${pad.l}" y="12" font-size="10" font-family="var(--font-mono)" fill="var(--ink-secondary)">Paper Fig. 5 · Fine-Mesh Simulation Compliance Change J_diff across Target Grids (★ = natural optimum)</text>`;
   grids.forEach((g, i) => {
     html += `<text x="${xOf(i)}" y="${H - 6}" text-anchor="middle" font-size="9" font-family="var(--font-mono)" fill="var(--muted)">${g.replace("x", "×")}</text>`;
   });
@@ -280,7 +269,6 @@ export function createStageController(manifest, dataRoot) {
     return d;
   };
 
-  // Unified stage state
   const state = {
     chapter: 0,
     mirror: false,
@@ -335,7 +323,6 @@ export function createStageController(manifest, dataRoot) {
   const renderZoomInset = (coarseImg, fineImg, targetGrid) => {
     const zc = zoomCoarse.getContext("2d");
     const zf = zoomFine.getContext("2d");
-    // 20 x 10 coarse cells -> exact 2:1 aspect matching 320x160 canvas
     const cellsX = 20;
     const cellsY = 10;
     const fw = cellsX / 300;
@@ -365,14 +352,13 @@ export function createStageController(manifest, dataRoot) {
     );
     drawGridLines(zf, cellsX, cellsY);
 
-    const mult = (targetGrid[0] / 300);
+    const mult = targetGrid[0] / 300;
     const multClean = mult.toFixed(2).replace(/\.00$/, "").replace(/(\.\d)0$/, "$1");
     zoomRatio.innerHTML = `→<br>${multClean}×${multClean}`;
-    zoomFineTitle.textContent = `Zero-Shot Query (${targetGrid[0]}×${targetGrid[1]})`;
-    zoomSubcells.textContent = `${(mult * mult).toFixed(1).replace(/\.0$/, "")} cells / voxel`;
+    zoomFineTitle.textContent = `Upsampled Query (${targetGrid[0]}×${targetGrid[1]})`;
+    zoomSubcells.textContent = `${(mult * mult).toFixed(1).replace(/\.0$/, "")} elements / voxel`;
   };
 
-  // Main render dispatcher for the active chapter
   const render = async () => {
     const ch = state.chapter;
     chapterLabel.textContent = CHAPTER_TITLES[ch] || "";
@@ -380,7 +366,6 @@ export function createStageController(manifest, dataRoot) {
 
     syncMirrorCanvasSize(mainCanvas, canvasBox, state.mirror);
 
-    // Reset contextual visibility defaults before enabling chapter-specific elements
     contextZoom.hidden = ch !== 4;
     contextChart.hidden = !(ch === 1 || ch === 5);
     focalPlayBtn.style.display = ch === 1 ? "inline-flex" : "none";
@@ -388,29 +373,28 @@ export function createStageController(manifest, dataRoot) {
     couplingBar.style.display = (ch === 3 || ch === 4) ? "flex" : "none";
     canvasBox.style.cursor = (ch === 4 || (ch === 5 && state.valMode !== "zero-shot")) ? "ew-resize" : "default";
 
-    // ------------------------------------------------------------------------
-    // CHAPTER 0: Classical Discrete Voxel Mesh Scaling
-    // ------------------------------------------------------------------------
+    // CHAPTER 0: Mesh-Based Optimization
     if (ch === 0) {
       const item = ladder[state.voxelIdx] || ladder[0];
-      focalLabel.textContent = "Voxel Discretization Mesh";
-      focalReadout.textContent = `${item.grid[0]} × ${item.grid[1]} (${item.elements.toLocaleString()} cells)`;
+      const relScale = item.elements / 30000;
+      focalLabel.textContent = "Finite-Element Discretization Mesh";
+      focalReadout.textContent = `${item.grid[0]} × ${item.grid[1]} (${item.elements.toLocaleString()} elements)`;
       focalSlider.min = "0";
       focalSlider.max = String(ladder.length - 1);
       focalSlider.value = String(state.voxelIdx);
 
       const is900 = item.grid[0] >= 900;
-      const costPct = is900 ? 96 : Math.min(32, 6 + (item.elements / 30000) * 26);
+      const costPct = is900 ? 96 : Math.min(32, 6 + relScale * 26);
       setGauges({
-        costLabelText: "FEM Solver Runtime & Mesh Size",
-        costValText: `${fmtTime(item.runtime_seconds)} · ${(item.elements / 1000).toFixed(1)}k cells`,
+        costLabelText: "Computational & Memory Cost",
+        costValText: is900 ? "9× elements · ~8× 5k-step cost (stalled)" : `${(item.elements / 1000).toFixed(1)}k elements`,
         costPct,
         overLimit: is900,
         jValue: item.compliance,
       });
       renderArchSchematic(archSvg, { chapter: 0, voxelCells: `${item.grid[0]}×${item.grid[1]}` });
       setTags(
-        is900 ? "Voxel OC 900×300 · Stopped at 50.8 min" : `Voxel OC ${item.grid[0]}×${item.grid[1]}`,
+        is900 ? "Direct 900×300 OC · Plateaued (stopped at step 2,824)" : `Direct Voxel OC · ${item.grid[0]}×${item.grid[1]}`,
         `J = ${item.compliance.toFixed(1)}`
       );
       renderBcSvg(bcSvg, { show: true, mirror: state.mirror });
@@ -420,15 +404,13 @@ export function createStageController(manifest, dataRoot) {
       return;
     }
 
-    // ------------------------------------------------------------------------
-    // CHAPTER 1: Differentiable Physics Optimization Loop
-    // ------------------------------------------------------------------------
+    // CHAPTER 1: Differentiable Physics-Based Simulation Loop
     if (ch === 1) {
       const traj = trajectories.find((t) => t.sigma === 13) || trajectories[0];
       const fIdx = Math.min(state.trajFrameIdx, traj.frames.length - 1);
       const frame = traj.frames[fIdx];
 
-      focalLabel.textContent = "Differentiable FEM + Adam Step (300×100)";
+      focalLabel.textContent = "Optimization Iteration (Coarse 300×100 Mesh)";
       focalReadout.textContent = `Step ${frame.step} / ${traj.total_steps}`;
       focalSlider.min = "0";
       focalSlider.max = String(traj.frames.length - 1);
@@ -436,14 +418,14 @@ export function createStageController(manifest, dataRoot) {
 
       const frameJ = frame.compliance || 285.0;
       setGauges({
-        costLabelText: "Coarse Training Cost (300×100)",
-        costValText: "11.2 min · 30k cells",
+        costLabelText: "Computational & Memory Cost (1× Coarse)",
+        costValText: "30k elements · 0.58 GiB GPU memory",
         costPct: 24,
         overLimit: false,
         jValue: frameJ,
       });
       renderArchSchematic(archSvg, { chapter: 1, sigma: traj.sigma });
-      setTags(`ENDR Training · Step ${frame.step}`, `V = ${frame.volume.toFixed(3)}`);
+      setTags(`ENDR + Differentiable Physics-Based Simulation · Step ${frame.step}`, `V = ${frame.volume.toFixed(3)}`);
       renderBcSvg(bcSvg, { show: frame.step === 0, mirror: state.mirror });
 
       const [img, metrics] = await Promise.all([
@@ -455,37 +437,35 @@ export function createStageController(manifest, dataRoot) {
       return;
     }
 
-    // ------------------------------------------------------------------------
-    // CHAPTER 2: Locking the Training Mesh (Both Neural GPU Graph & CPU FEM!)
-    // ------------------------------------------------------------------------
+    // CHAPTER 2: Coarse-Mesh Cost Bound
     if (ch === 2) {
       const hypConfigs = [
-        { grid: "300×100", cells: "30k cells", time: "0.58 GiB VRAM + 11.2m FEM 🔒", pct: 24, over: false },
-        { grid: "450×150", cells: "67.5k cells", time: "1.33 GiB VRAM + 22m FEM", pct: 56, over: true },
-        { grid: "900×300", cells: "270k cells", time: "~5.4 GiB VRAM + 9× FEM wall", pct: 96, over: true },
+        { grid: "300×100", label: "1× mesh · 0.58 GiB GPU (student laptop) 🔒", pct: 24, over: false },
+        { grid: "450×150", label: "2.25× mesh · 1.33 GiB GPU + 2× sim cost", pct: 56, over: true },
+        { grid: "900×300", label: "9× mesh · ~5.4 GiB GPU + workstation sim", pct: 96, over: true },
       ];
       const hyp = hypConfigs[state.hypLockIdx] || hypConfigs[0];
       const s6 = sweep300.find((e) => e.sigma === 6) || sweep300[0];
 
-      focalLabel.textContent = "Training Discretization (Scales Both Neural Graph & FEM)";
+      focalLabel.textContent = "Training Mesh Size (Scales Neural Memory & Simulation)";
       focalReadout.textContent = state.hypLockIdx === 0
-        ? "🔒 Locked at 300 × 100 (Fits Laptop GPU & CPU)"
-        : `Direct ${hyp.grid} Training (Neural VRAM + FEM Bottleneck)`;
+        ? "🔒 Fixed at Coarse 300 × 100"
+        : `Direct ${hyp.grid} Training`;
       focalSlider.min = "0";
       focalSlider.max = "2";
       focalSlider.value = String(state.hypLockIdx);
 
       setGauges({
-        costLabelText: "Neural GPU Autograd + CPU FEM Footprint",
-        costValText: `${hyp.cells} · ${hyp.time}`,
+        costLabelText: "Computational & Memory Cost",
+        costValText: hyp.label,
         costPct: hyp.pct,
         overLimit: hyp.over,
         jValue: s6.compliance,
       });
       renderArchSchematic(archSvg, { chapter: 2, sigma: 6, hypGrid: hyp.grid, hypOver: hyp.over });
       setTags(
-        state.hypLockIdx === 0 ? "🔒 Training Locked: 300×100 (0.58 GiB VRAM)" : `Direct ${hyp.grid}: Neural VRAM & FEM both scale up`,
-        state.hypLockIdx === 0 ? "Fits 6 GiB Laptop GPU" : hyp.time
+        state.hypLockIdx === 0 ? "🔒 Coarse Mesh Fixed: 300×100 (1×)" : `Direct ${hyp.grid}: Neural memory & simulation scale with mesh`,
+        state.hypLockIdx === 0 ? "Runs on student laptop" : hyp.label
       );
       renderBcSvg(bcSvg, { show: false, mirror: state.mirror });
 
@@ -494,28 +474,25 @@ export function createStageController(manifest, dataRoot) {
       return;
     }
 
-    // ------------------------------------------------------------------------
-    // CHAPTER 3: Fourier Frequency Scale σ on the Locked 300x100 Mesh
-    // ------------------------------------------------------------------------
+    // CHAPTER 3: Frequency Tuning on Fixed Coarse Mesh
     if (ch === 3) {
       const entry = sweep300[state.sigmaIdx] || sweep300[0];
-      focalLabel.textContent = "Fourier Frequency Scale σ (Mesh Locked at 300×100 🔒)";
+      focalLabel.textContent = "Fourier Scale Knob σ (Mesh Fixed at 300×100 🔒)";
       focalReadout.textContent = `σ = ${entry.sigma}  →  J = ${entry.compliance.toFixed(1)}`;
       focalSlider.min = "0";
       focalSlider.max = String(sweep300.length - 1);
       focalSlider.value = String(state.sigmaIdx);
 
-      // Crucial visual point: cost bar stays COMPLETELY FLAT & CONSTANT across all sigma!
       setGauges({
-        costLabelText: "Training Footprint (Locked 300×100 · 0.58 GiB VRAM)",
-        costValText: `${fmtTime(entry.runtime_seconds || 600)} · 30k cells (fixed)`,
+        costLabelText: "Computational & Memory Cost (Fixed Coarse Mesh)",
+        costValText: "1× mesh · 0.58 GiB GPU (unchanged)",
         costPct: 24,
         overLimit: false,
         jValue: entry.compliance,
       });
       renderArchSchematic(archSvg, { chapter: 3, sigma: entry.sigma });
       updateCouplingHighlight(entry.sigma);
-      setTags(`Locked 300×100 Mesh · σ = ${entry.sigma}`, `V = ${entry.volume.toFixed(3)}`);
+      setTags(`300×100 Coarse Mesh · σ = ${entry.sigma}`, `V = ${entry.volume.toFixed(3)}`);
       renderBcSvg(bcSvg, { show: false, mirror: state.mirror });
 
       const img = await loadFieldImage(dataRoot, entry.field_url);
@@ -523,30 +500,29 @@ export function createStageController(manifest, dataRoot) {
       return;
     }
 
-    // ------------------------------------------------------------------------
-    // CHAPTER 4: Zero-Shot Neural Super-Resolution (FEM Unplugged!)
-    // ------------------------------------------------------------------------
+    // CHAPTER 4: Upsampling (Simulation Disconnected)
     if (ch === 4) {
       const model = upsampleModels[state.upsampleSigmaIdx] || upsampleModels[upsampleModels.length - 1];
       const matched = model.upsampled_samples.find((u) => u.grid_label === model.recommended_target_label)
         || model.upsampled_samples[model.upsampled_samples.length - 1];
+      const densityRatio = (matched.elements / 30000).toFixed(1).replace(/\.0$/, "");
 
-      focalLabel.textContent = "Coarse-Trained Model σ → Matched Super-Resolution Query";
-      focalReadout.textContent = `σ = ${model.sigma}  →  ${matched.grid[0]} × ${matched.grid[1]} (${(matched.elements / 30000).toFixed(1)}× cells)`;
+      focalLabel.textContent = "Coarse-Trained Fourier Scale σ → Target Evaluation Mesh";
+      focalReadout.textContent = `σ = ${model.sigma}  →  ${matched.grid[0]} × ${matched.grid[1]} (${densityRatio}× denser mesh)`;
       focalSlider.min = "0";
       focalSlider.max = String(upsampleModels.length - 1);
       focalSlider.value = String(state.upsampleSigmaIdx);
 
       setGauges({
-        costLabelText: "Coarse Train + 9.8s Forward Query (0 Fine FEM)",
-        costValText: `11.4 min total · ${(matched.elements / 1000).toFixed(0)}k output cells`,
+        costLabelText: "Additional Upsampling Cost (0 Fine Simulations)",
+        costValText: `< 1.5% query time · ${densityRatio}× denser mesh`,
         costPct: 25,
         overLimit: false,
         jValue: matched.raw_compliance,
       });
       renderArchSchematic(archSvg, { chapter: 4, sigma: model.sigma });
       updateCouplingHighlight(model.sigma);
-      setTags("Left: Locked 300×100 Training Grid", `Right: Zero-Shot ${matched.grid[0]}×${matched.grid[1]} Neural Query`);
+      setTags("Left: 300×100 Training Mesh", `Right: Upsampled ${matched.grid[0]}×${matched.grid[1]} (${densityRatio}× denser)`);
       renderBcSvg(bcSvg, { show: false, mirror: state.mirror });
 
       const [coarseImg, fineImg] = await Promise.all([
@@ -561,24 +537,21 @@ export function createStageController(manifest, dataRoot) {
       return;
     }
 
-    // ------------------------------------------------------------------------
-    // CHAPTER 5: Quantitative & Qualitative Validation on 900x300
-    // ------------------------------------------------------------------------
+    // CHAPTER 5: Fine-Mesh Physical Validation on 900x300
     if (ch === 5) {
-      const s13 = upsampleModels.find((m) => m.sigma === 13) || upsampleModels[upsampleModels.length - 1];
       focalLabel.textContent = state.valMode === "zero-shot"
-        ? "900 × 300 Zero-Shot ENDR Output (σ = 13)"
-        : "Drag Curtain Position";
+        ? "Upsampled 900 × 300 ENDR Design (σ = 13)"
+        : "Drag Comparison Curtain";
       focalReadout.textContent = state.valMode === "wipe-oc"
-        ? "11.4 min ENDR (290.9) vs. 50.8 min Voxel OC (328.7)"
-        : (state.valMode === "wipe-refined" ? "Zero-Shot (290.88) vs. Post-OC Converged (290.02)" : "J = 290.88 · 78.1% less time");
+        ? "11.5% lower compliance than direct 900×300 OC (~8× 5k-step cost)"
+        : (state.valMode === "wipe-refined" ? "Direct Sample (290.88) vs. Post-OC Refined (290.02 · 0.30% Δ)" : "J = 290.88 · 9× denser mesh");
       focalSlider.min = "5";
       focalSlider.max = "95";
       focalSlider.value = String(Math.round(state.splitFrac * 100));
 
       setGauges({
-        costLabelText: "Total Wall Time to 900×300 Design",
-        costValText: "ENDR: 11.4 min  (vs. Voxel OC: 50.8 min)",
+        costLabelText: "Relative Optimization Cost at 9× Mesh Density",
+        costValText: "ENDR 1× vs. ~8× extrapolated 5k-step OC",
         costPct: 25,
         overLimit: false,
         jValue: bench900?.endr?.compliance || 290.88,
@@ -592,28 +565,27 @@ export function createStageController(manifest, dataRoot) {
       const refinedUrl = bench900.endr.final_field_url;
 
       if (state.valMode === "wipe-oc" && ocUrl) {
-        setTags("Voxel OC 900×300 (50.8 min · J = 328.7)", "ENDR Zero-Shot 900×300 (11.4 min · J = 290.9)");
+        setTags("Direct 900×300 OC (stalled · J = 328.7)", "Upsampled ENDR 900×300 (J = 290.9)");
         const [imOc, imZero] = await Promise.all([
           loadFieldImage(dataRoot, ocUrl),
           loadFieldImage(dataRoot, zeroUrl),
         ]);
         drawSplitCurtain(mainCtx, imOc, imZero, state.splitFrac, { mirror: state.mirror, smooth: true });
       } else if (state.valMode === "wipe-refined" && refinedUrl) {
-        setTags("Zero-Shot Neural Sample (0 fine steps · J = 290.88)", "After 320 Fine-Mesh OC Steps (J = 290.02 · 0.30% Δ)");
+        setTags("Direct Neural Sample (0 fine sims · J = 290.88)", "After Fine-Mesh OC Refinement (J = 290.02 · 0.30% Δ)");
         const [imZero, imRef] = await Promise.all([
           loadFieldImage(dataRoot, zeroUrl),
           loadFieldImage(dataRoot, refinedUrl),
         ]);
         drawSplitCurtain(mainCtx, imZero, imRef, state.splitFrac, { mirror: state.mirror, smooth: true });
       } else {
-        setTags("ENDR σ = 13 → 900×300 Zero-Shot Sample", "11.4 min · J = 290.88");
+        setTags("ENDR σ = 13 → 900×300 Direct Sample", "9× denser mesh · J = 290.88");
         const imZero = await loadFieldImage(dataRoot, zeroUrl);
         drawBeamImage(mainCtx, imZero, { mirror: state.mirror, smooth: true });
       }
     }
   };
 
-  // Wire single focal slider cleanly per active chapter
   focalSlider.addEventListener("input", () => {
     const val = Number(focalSlider.value);
     if (state.chapter === 0) state.voxelIdx = val;
@@ -625,7 +597,6 @@ export function createStageController(manifest, dataRoot) {
     render();
   });
 
-  // Play / Pause for Chapter 1 trajectory
   focalPlayBtn.addEventListener("click", () => {
     if (playTimer) {
       stopPlay();
@@ -646,7 +617,6 @@ export function createStageController(manifest, dataRoot) {
     }, 620);
   });
 
-  // Chapter 5 validation tabs
   focalTabs.addEventListener("click", (ev) => {
     const btn = ev.target.closest("button[data-valmode]");
     if (!btn) return;
@@ -655,7 +625,7 @@ export function createStageController(manifest, dataRoot) {
     render();
   });
 
-  // Direct pointer interaction on the primary canvas (for split wipe & zoom focus)
+    // Direct pointer interaction on the primary canvas (for split wipe & zoom focus)
   const handleCanvasPointer = (ev, isMove = false) => {
     const rect = mainCanvas.getBoundingClientRect();
     const x = Math.min(0.96, Math.max(0.04, (ev.clientX - rect.left) / rect.width));
@@ -689,13 +659,11 @@ export function createStageController(manifest, dataRoot) {
   });
   mainCanvas.addEventListener("pointerup", () => { draggingCanvas = false; });
   mainCanvas.addEventListener("pointercancel", () => { draggingCanvas = false; });
-
   // Symmetry toggle
   mirrorToggle.addEventListener("change", () => {
     state.mirror = mirrorToggle.checked;
     render();
   });
-
   // Chapter dot quick-navigation
   dotsWrap.addEventListener("click", (ev) => {
     const dot = ev.target.closest("button[data-goto]");

@@ -116,11 +116,21 @@ main {
   font-size: 0.9rem;
 }
 
-.hero-abstract {
-  margin: 0 0 1.3rem;
-  font-size: 1.02rem;
-  color: var(--ink-secondary);
-  line-height: 1.68;
+.institution-logos {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  width: fit-content;
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.institution-logos img {
+  height: auto;
 }
 
 .action-row {
@@ -264,6 +274,17 @@ main {
   color: var(--ink);
 }
 
+.quote-note-link {
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.note-emoji {
+  display: inline-block;
+  vertical-align: -0.2em;
+}
+
 .step-math {
   margin-top: 0.7rem;
   padding: 0.5rem 0.75rem;
@@ -273,6 +294,23 @@ main {
   font-size: 0.83rem;
   color: var(--ink-secondary);
   overflow-x: auto;
+}
+
+.showcase-caption {
+  margin-top: 0.75rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--border);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.showcase-caption strong {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
 }
 
 /* Sticky Visual Stage */
@@ -732,6 +770,14 @@ input[type="range"] {
   font-style: normal;
 }
 
+#quote-note {
+  scroll-margin-top: 5rem;
+  padding: 0.75rem 1rem;
+  background: var(--accent-warm-soft);
+  border-radius: var(--radius-sm);
+  font: 0.95rem/1.6 var(--font-sans);
+}
+
 /* Collapsible Appendix Drawers */
 details.appendix-drawer {
   margin-bottom: 0.75rem;
@@ -849,6 +895,12 @@ details.appendix-drawer summary:hover {
   font-size: 0.8rem;
   line-height: 1.5;
   color: var(--ink);
+}
+
+.build-note {
+  margin: 1.25rem 0 0;
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
 }
 
 .site-footer {
