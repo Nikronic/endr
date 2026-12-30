@@ -275,6 +275,23 @@ main {
   overflow-x: auto;
 }
 
+.showcase-caption {
+  margin-top: 0.75rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--border);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.showcase-caption strong {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+}
+
 /* Sticky Visual Stage */
 .stage-sticky {
   position: sticky;

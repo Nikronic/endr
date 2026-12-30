@@ -102,7 +102,7 @@ export function initAppendix(manifest, dataRoot) {
       const voxels = nx * ny * nz;
       const dofs = 3 * (nx + 1) * (ny + 1) * (nz + 1);
       label3d.textContent = `${s.toFixed(1)}× (${nx}×${ny}×${nz})`;
-      readout3d.textContent = `${voxels.toLocaleString()} voxels · ${dofs.toLocaleString()} DOFs (${(s * s * s).toFixed(1)}× autograd & FEM memory if trained directly)`;
+      readout3d.textContent = `${voxels.toLocaleString()} voxels · ${dofs.toLocaleString()} DOFs (${(s * s * s).toFixed(1)}× computational & memory cost if trained directly)`;
     };
     slider3d.addEventListener("input", update3d);
     update3d();
