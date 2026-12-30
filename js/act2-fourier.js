@@ -1,24 +1,16 @@
 /**
- * Act II — Conceptual Fourier Basis Sandbox + Authentic Figure 2 Sigma Explorer
- *          + Expert Drawers (Figure 4 Mesh Independence, Figure 3 Filter Radius, Figure 6 2D Benchmarks)
+ * Act II — (A) Structural Truss Fourier Bandwidth Intuition
+ *          (B) Verified ENDR Frequency Explorer (300x100 Fig. 2 + 90x30 Nyquist Cliff + Split Curtain)
+ *          (C) Expert Drawers (Fig. 4 Mesh Independence, Fig. 3 Voxel Filter Sweep, Fig. 6 2D Benchmarks)
  */
 
-// Deterministic Box-Muller PRNG so Fourier toy waves never flicker randomly
-function createSeededNormals(seed, count) {
-  let s = seed >>> 0;
-  const rand = () => {
-    s = (1664525 * s + 1013904223) >>> 0;
-    return (s + 0.5) / 4294967296;
-  };
-  const out = [];
-  for (let i = 0; i < count; i += 2) {
-    const u1 = Math.max(1e-7, rand());
-    const u2 = rand();
-    const r = Math.sqrt(-2 * Math.log(u1));
-    out.push(r * Math.cos(2 * Math.PI * u2), r * Math.sin(2 * Math.PI * u2));
-  }
-  return out.slice(0, count);
-}
+import {
+  drawBeamImage,
+  drawSplitCurtain,
+  loadFieldImage,
+  renderBcSvg,
+  syncMirrorCanvasSize,
+} from "./canvas-utils.js";
 
 function initFourierToy() {
   const slider = document.getElementById("act2-toy-sigma");
@@ -31,62 +23,82 @@ function initFourierToy() {
   const ctx1 = c1d.getContext("2d");
   const ctx2 = c2d.getContext("2d");
 
-  // 24 fixed unit-Gaussian 2D frequency directions scaled live by sigma
-  const freq2d = createSeededNormals(88, 48);
-  const phase2d = createSeededNormals(101, 24);
-  const weights2d = createSeededNormals(202, 24);
+  // Pre-render a crisp conceptual multi-strut 2D truss onto an offscreen canvas
+  const baseTruss = document.createElement("canvas");
+  baseTruss.width = c2d.width;
+  baseTruss.height = c2d.height;
+  const bctx = baseTruss.getContext("2d");
+  bctx.fillStyle = "#ffffff";
+  bctx.fillRect(0, 0, baseTruss.width, baseTruss.height);
+  bctx.strokeStyle = "#0f172a";
+  bctx.lineCap = "round";
+  bctx.lineJoin = "round";
+  // Outer arch & tie
+  bctx.lineWidth = 11;
+  bctx.beginPath();
+  bctx.moveTo(28, 212);
+  bctx.lineTo(452, 212);
+  bctx.moveTo(28, 212);
+  bctx.quadraticCurveTo(240, -10, 452, 212);
+  bctx.stroke();
+  // Fine internal truss ribs (which blur/vanish at low sigma!)
+  bctx.lineWidth = 4;
+  const ribPairs = [
+    [95, 134, 130, 212], [130, 212, 165, 86], [165, 86, 200, 212],
+    [200, 212, 240, 68], [240, 68, 280, 212], [280, 212, 315, 86],
+    [315, 86, 350, 212], [350, 212, 385, 134],
+  ];
+  ribPairs.forEach(([x0, y0, x1, y1]) => {
+    bctx.beginPath();
+    bctx.moveTo(x0, y0);
+    bctx.lineTo(x1, y1);
+    bctx.stroke();
+  });
 
   const render = () => {
     const sigma = Number(slider.value);
     valLabel.textContent = `σ = ${sigma.toFixed(1)}`;
-    if (sigma <= 1.5) {
-      regimeEl.textContent = "Low σ (Spectral-bias regime): smooth, wide blobs—cannot form thin trusses.";
-    } else if (sigma <= 6.5) {
-      regimeEl.textContent = "Mid σ (Balanced structural regime): clean load-bearing ribs and crisp boundaries.";
+    if (sigma <= 2.0) {
+      regimeEl.textContent = "Low σ (Spectral-bias regime): thin struts merge into a single thick, blurry arch—only coarse bulk shapes can form.";
+    } else if (sigma <= 7.0) {
+      regimeEl.textContent = "Mid σ (Balanced structural regime): clean primary trusses and sharp load-bearing boundaries emerge.";
     } else {
-      regimeEl.textContent = "High σ (Fine sub-pixel regime): supports micro-trusses suited for fine-grid upsampling.";
+      regimeEl.textContent = "High σ (Fine truss regime): resolves crisp slender micro-struts—ready to upsample onto fine target grids!";
     }
 
-    // 1) 1D edge-sharpness reconstruction using truncated Fourier bandwidth proportional to sigma
+    // 1) 1D Cross-Section of 5 thin structural struts vs. Fourier bandwidth reconstruction
     const w1 = c1d.width;
     const h1 = c1d.height;
     ctx1.fillStyle = "#ffffff";
     ctx1.fillRect(0, 0, w1, h1);
 
-    // Target crisp binary bar on [0.22, 0.44] U [0.62, 0.78]
-    const target = (x) => ((x > 0.22 && x < 0.44) || (x > 0.62 && x < 0.78) ? 1 : 0);
+    const struts = [
+      [0.10, 0.17],
+      [0.26, 0.31],
+      [0.44, 0.56],
+      [0.69, 0.74],
+      [0.83, 0.90],
+    ];
+    const target = (x) => (struts.some(([a, b]) => x >= a && x <= b) ? 1 : 0);
+
+    // Dashed ideal 5-strut cross-section
     ctx1.strokeStyle = "#cbd5e1";
-    ctx1.lineWidth = 1.5;
-    ctx1.setLineDash([5, 4]);
+    ctx1.lineWidth = 1.6;
+    ctx1.setLineDash([4, 4]);
     ctx1.beginPath();
     for (let px = 0; px < w1; px++) {
       const x = px / (w1 - 1);
-      const y = h1 - 30 - target(x) * (h1 - 65);
+      const y = h1 - 28 - target(x) * (h1 - 66);
       if (px === 0) ctx1.moveTo(px, y); else ctx1.lineTo(px, y);
     }
     ctx1.stroke();
     ctx1.setLineDash([]);
 
-    // Draw individual low-opacity harmonic basis waves
-    const maxK = Math.max(1, Math.round(sigma * 2.2));
-    ctx1.strokeStyle = "rgba(15, 118, 110, 0.16)";
-    ctx1.lineWidth = 1;
-    for (let k = 1; k <= Math.min(maxK, 8); k++) {
-      ctx1.beginPath();
-      for (let px = 0; px < w1; px += 2) {
-        const x = px / (w1 - 1);
-        const wave = Math.sin(2 * Math.PI * k * x) * 20;
-        const y = h1 * 0.55 - wave;
-        if (px === 0) ctx1.moveTo(px, y); else ctx1.lineTo(px, y);
-      }
-      ctx1.stroke();
-    }
-
-    // Fourier partial sum approximation of target step function up to maxK harmonics
+    const maxK = Math.max(1, Math.round(sigma * 2.5));
     const coeffs = [];
+    const samples = 260;
     for (let k = 0; k <= maxK; k++) {
       let ak = 0, bk = 0;
-      const samples = 240;
       for (let i = 0; i < samples; i++) {
         const x = (i + 0.5) / samples;
         const fx = target(x);
@@ -95,7 +107,6 @@ function initFourierToy() {
       }
       ak = (k === 0 ? 1 : 2) * (ak / samples);
       bk = 2 * (bk / samples);
-      // Smooth Lanczos damping to avoid ringing artifacts
       const damp = k === 0 ? 1 : Math.sin((Math.PI * k) / (maxK + 1)) / ((Math.PI * k) / (maxK + 1));
       coeffs.push([ak * damp, bk * damp]);
     }
@@ -109,115 +120,86 @@ function initFourierToy() {
       for (let k = 1; k <= maxK; k++) {
         val += coeffs[k][0] * Math.cos(2 * Math.PI * k * x) + coeffs[k][1] * Math.sin(2 * Math.PI * k * x);
       }
-      val = Math.max(-0.08, Math.min(1.08, val));
-      const y = h1 - 30 - val * (h1 - 65);
+      val = Math.max(-0.05, Math.min(1.06, val));
+      const y = h1 - 28 - val * (h1 - 66);
       if (px === 0) ctx1.moveTo(px, y); else ctx1.lineTo(px, y);
     }
     ctx1.stroke();
 
     ctx1.fillStyle = "#334155";
     ctx1.font = "600 11px ui-monospace, monospace";
-    ctx1.fillText(`Dashed: sharp target struts · Teal: bandwidth-limited basis (σ=${sigma.toFixed(1)})`, 10, 18);
+    ctx1.fillText(`5 target struts vs. Fourier bandwidth σ=${sigma.toFixed(1)}`, 10, 18);
 
-    // 2) 2D Random Fourier Feature sample field (low-res offscreen render for speed)
-    const rw = 120;
-    const rh = 60;
-    const img = ctx2.createImageData(rw, rh);
-    const data = img.data;
-    const effSigma = sigma * 0.45;
+    // 2) 2D Multi-Strut Truss Representability (low-pass spatial filter inversely tied to sigma)
+    ctx2.clearRect(0, 0, c2d.width, c2d.height);
+    ctx2.fillStyle = "#ffffff";
+    ctx2.fillRect(0, 0, c2d.width, c2d.height);
+    const blurPx = Math.max(0, 13.5 / Math.pow(sigma, 0.92) - 0.85);
+    ctx2.save();
+    ctx2.filter = blurPx > 0.2 ? `blur(${blurPx.toFixed(1)}px)` : "none";
+    ctx2.drawImage(baseTruss, 0, 0);
+    ctx2.restore();
 
-    for (let py = 0; py < rh; py++) {
-      const y = py / rh;
-      for (let px = 0; px < rw; px++) {
-        const x = (px / rw) * 2.0;
-        let acc = 0;
-        for (let k = 0; k < 24; k++) {
-          const bx = freq2d[2 * k] * effSigma;
-          const by = freq2d[2 * k + 1] * effSigma;
-          acc += weights2d[k] * Math.sin(2 * Math.PI * (bx * x + by * y) + phase2d[k]);
-        }
-        const prob = 1 / (1 + Math.exp(-acc * 0.55));
-        const shade = Math.round((1 - prob) * 255);
-        const idx = (py * rw + px) * 4;
-        data[idx] = shade;
-        data[idx + 1] = shade;
-        data[idx + 2] = shade;
-        data[idx + 3] = 255;
-      }
-    }
-
-    const tmp = document.createElement("canvas");
-    tmp.width = rw;
-    tmp.height = rh;
-    tmp.getContext("2d").putImageData(img, 0, 0);
-    ctx2.imageSmoothingEnabled = true;
-    ctx2.drawImage(tmp, 0, 0, c2d.width, c2d.height);
+    ctx2.fillStyle = "#334155";
+    ctx2.font = "600 11px ui-monospace, monospace";
+    ctx2.fillText(
+      sigma <= 2.0 ? "Fine internal ribs vanish under low-σ bandwidth" : `Internal truss ribs resolved at σ=${sigma.toFixed(1)}`,
+      10, 18
+    );
   };
 
   slider.addEventListener("input", render);
   render();
 }
 
-function drawBcOverlay(svgEl, show) {
-  if (!svgEl) return;
-  if (!show) {
-    svgEl.innerHTML = "";
-    return;
-  }
-  svgEl.innerHTML = `
-    <g stroke="#dc2626" fill="#dc2626" stroke-width="1.8">
-      <line x1="6" y1="0" x2="6" y2="11" />
-      <polygon points="6,15 2.5,9 9.5,9" />
-    </g>
-    <g stroke="#0f766e" fill="none" stroke-width="1.4" opacity="0.9">
-      <line x1="1.2" y1="3" x2="1.2" y2="97" stroke-dasharray="3 2" />
-    </g>
-    <g stroke="#b45309" fill="#b45309" stroke-width="1.5">
-      <polygon points="295,97 290,100 300,100" />
-    </g>
-  `;
-}
-
-export function initAct2(manifest, dataRoot) {
+export function initAct2(manifest, dataRoot, appState) {
   initFourierToy();
 
-  const entries = manifest.sigma_sweeps?.mbb_beam || [];
-  if (!entries.length) return;
+  const entries300 = manifest.sigma_sweeps?.mbb_beam || [];
+  const entries90 = manifest.sigma_sweeps?.mbb_beam_90x30 || [];
+  if (!entries300.length) return;
 
   const slider = document.getElementById("act2-sigma-slider");
   const valEl = document.getElementById("act2-sigma-val");
   const chipsWrap = document.getElementById("act2-sigma-chips");
+  const gridToggle = document.getElementById("act2-grid-toggle");
   const canvas = document.getElementById("act2-beam-canvas");
+  const wrap = document.getElementById("act2-wrap");
   const bcSvg = document.getElementById("act2-bc-svg");
   const chkBc = document.getElementById("act2-show-bc");
   const chkThresh = document.getElementById("act2-threshold");
+  const chkSplit = document.getElementById("act2-split-mode");
+  const curtainL = document.getElementById("act2-curtain-l");
+  const curtainR = document.getElementById("act2-curtain-r");
   const noteEl = document.getElementById("act2-sweep-note");
 
   const elJ = document.getElementById("act2-j");
   const elJPub = document.getElementById("act2-j-pub");
   const elJBin = document.getElementById("act2-jbin");
+  const elJBinSub = document.getElementById("act2-jbin-sub");
   const elVol = document.getElementById("act2-vol");
   const elTargetGrid = document.getElementById("act2-target-grid");
   const elTargetSub = document.getElementById("act2-target-sub");
 
   const ctx = canvas.getContext("2d");
-  const imgCache = new Map();
+  let activeGridMode = "300x100";
+  let splitFrac = 0.5;
+  let dragging = false;
 
-  slider.min = "0";
-  slider.max = String(entries.length - 1);
-  const defaultIdx = Math.max(0, entries.findIndex((e) => e.sigma === 6));
-  slider.value = String(defaultIdx);
+  const activeList = () => (activeGridMode === "90x30" && entries90.length ? entries90 : entries300);
 
-  if (noteEl) {
-    noteEl.textContent = `${entries.length} verified 300×100 ENDR checkpoints loaded from manifest.json${entries.length > 10 ? " (Triton dense continuous sweep active!)" : " (expands automatically when Triton dense sweeps are added)"}.`;
-  }
+  // Preload all fields
+  entries300.forEach((e) => loadFieldImage(dataRoot, e.field_url));
+  entries90.forEach((e) => loadFieldImage(dataRoot, e.field_url));
 
-  // Build quick-select chips (show all if <= 12, else curated landmarks)
   const buildChips = () => {
+    const list = activeList();
+    slider.min = "0";
+    slider.max = String(list.length - 1);
     chipsWrap.innerHTML = "";
-    const step = entries.length > 14 ? Math.ceil(entries.length / 10) : 1;
-    entries.forEach((entry, idx) => {
-      if (idx % step !== 0 && idx !== entries.length - 1) return;
+    const step = list.length > 14 ? Math.ceil(list.length / 10) : 1;
+    list.forEach((entry, idx) => {
+      if (idx % step !== 0 && idx !== list.length - 1) return;
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "chip";
@@ -230,26 +212,16 @@ export function initAct2(manifest, dataRoot) {
       chipsWrap.appendChild(btn);
     });
   };
+
   buildChips();
-
-  const loadImage = (url) => {
-    if (imgCache.has(url)) return imgCache.get(url);
-    const p = new Promise((resolve, reject) => {
-      const im = new Image();
-      im.onload = () => resolve(im);
-      im.onerror = reject;
-      im.src = `${dataRoot}/${url}`;
-    });
-    imgCache.set(url, p);
-    return p;
-  };
-
-  // Preload all sigma fields quietly for zero-lag scrubbing
-  entries.forEach((e) => loadImage(e.field_url));
+  const defaultIdx = Math.max(0, entries300.findIndex((e) => e.sigma === 6));
+  slider.value = String(defaultIdx);
 
   const renderCurrent = async () => {
-    const idx = Number(slider.value);
-    const entry = entries[idx];
+    const list = activeList();
+    const idx = Math.min(Number(slider.value), list.length - 1);
+    const entry = list[idx];
+    const baseS2 = list[0];
     if (!entry) return;
 
     valEl.textContent = `σ = ${entry.sigma}`;
@@ -258,47 +230,108 @@ export function initAct2(manifest, dataRoot) {
     });
 
     elJ.textContent = entry.compliance.toFixed(3);
-    elJPub.textContent = entry.published_compliance != null
-      ? `Published Paper Fig. 2: ${entry.published_compliance}`
-      : "Verified direct VoxelFEM solve";
     elJBin.textContent = entry.binary_compliance != null ? entry.binary_compliance.toFixed(3) : "—";
     elVol.textContent = entry.volume.toFixed(5);
-    if (entry.recommended_target_label) {
-      elTargetGrid.textContent = entry.recommended_target_label.replace("x", " × ");
-      elTargetSub.textContent = `Min neural J_diff = ${entry.recommended_j_diff?.toFixed(2)} (Fig. 5)`;
+
+    if (activeGridMode === "90x30") {
+      elJPub.textContent = "Reduced 90×30 direct FEM solve";
+      const altPct = ((entry.checkerboard_fraction || 0) * 100).toFixed(2);
+      elJBinSub.textContent = entry.sigma >= 7
+        ? `Aliasing spike! (${altPct}% 2×2 checker)`
+        : `Clean (${altPct}% 2×2 checker)`;
+      elTargetGrid.textContent = entry.sigma >= 7 ? "Needs Finer Grid!" : "90 × 30 OK";
+      elTargetSub.textContent = entry.sigma >= 7
+        ? "Sub-pixel detail exceeds 90×30 resolution → Act III"
+        : "Coarse wavelengths fit 90×30 pixels";
+      noteEl.textContent = entry.sigma >= 7
+        ? `Nyquist Cliff Aha: At σ = ${entry.sigma} on 90×30, binary compliance jumps to ${entry.binary_compliance?.toFixed(1)} because the neural design encodes fine struts thinner than a single coarse pixel—the exact phenomenon that enables neural upsampling in Act III!`
+        : `Coarse 90×30 training grid: low-to-medium σ (${entry.sigma}) fits cleanly without sub-pixel aliasing. Slide up to σ = 9 or 13 to see the Nyquist cliff!`;
     } else {
-      elTargetGrid.textContent = "300 × 100";
-      elTargetSub.textContent = "Not in Figure 5 upsampling grid table";
+      elJPub.textContent = entry.published_compliance != null
+        ? `Published Paper Fig. 2: ${entry.published_compliance}`
+        : "Verified direct VoxelFEM solve";
+      elJBinSub.textContent = "Unfiltered direct FEM solve";
+      if (entry.recommended_target_label) {
+        elTargetGrid.textContent = entry.recommended_target_label.replace("x", " × ");
+        elTargetSub.textContent = `Min neural J_diff = ${entry.recommended_j_diff?.toFixed(2)} (Fig. 5)`;
+      } else {
+        elTargetGrid.textContent = "300 × 100";
+        elTargetSub.textContent = "Paper Figure 2 training grid";
+      }
+      noteEl.textContent = `${list.length} verified 300×100 ENDR checkpoints loaded from manifest.json${list.length > 10 ? " (Triton dense continuous sweep active!)" : ""}.`;
     }
 
-    drawBcOverlay(bcSvg, chkBc.checked);
+    const useSplit = chkSplit.checked && entry.sigma !== baseS2.sigma;
+    wrap.style.cursor = useSplit ? "ew-resize" : "default";
+    if (curtainL) {
+      curtainL.style.display = useSplit ? "block" : "none";
+      curtainL.textContent = `σ = ${baseS2.sigma} (J = ${baseS2.compliance.toFixed(1)})`;
+    }
+    if (curtainR) {
+      curtainR.style.display = useSplit ? "block" : "none";
+      curtainR.textContent = `σ = ${entry.sigma} (J = ${entry.compliance.toFixed(1)})`;
+    }
 
-    try {
-      const im = await loadImage(entry.field_url);
-      ctx.imageSmoothingEnabled = false;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(im, 0, 0, canvas.width, canvas.height);
+    syncMirrorCanvasSize(canvas, wrap, appState.mirror);
+    renderBcSvg(bcSvg, { show: chkBc.checked && !useSplit, mirror: appState.mirror });
 
-      if (chkThresh.checked) {
-        const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        const d = frame.data;
-        for (let i = 0; i < d.length; i += 4) {
-          // Ink is dark (density >= 0.5 <=> luminance <= 127)
-          const v = d[i] <= 127 ? 15 : 255;
-          d[i] = v;
-          d[i + 1] = v;
-          d[i + 2] = v;
-        }
-        ctx.putImageData(frame, 0, 0);
-      }
-    } catch (err) {
-      console.error("Error rendering beam:", err);
+    const opts = { mirror: appState.mirror, smooth: false, threshold: chkThresh.checked };
+    if (useSplit) {
+      const [imLeft, imRight] = await Promise.all([
+        loadFieldImage(dataRoot, baseS2.field_url),
+        loadFieldImage(dataRoot, entry.field_url),
+      ]);
+      drawSplitCurtain(ctx, imLeft, imRight, splitFrac, opts);
+    } else {
+      const im = await loadFieldImage(dataRoot, entry.field_url);
+      drawBeamImage(ctx, im, opts);
     }
   };
+
+  // Drag handler for Split-Curtain mode
+  const updateSplit = (ev) => {
+    const rect = canvas.getBoundingClientRect();
+    splitFrac = Math.min(0.96, Math.max(0.04, (ev.clientX - rect.left) / rect.width));
+    renderCurrent();
+  };
+  canvas.addEventListener("pointerdown", (ev) => {
+    if (!chkSplit.checked) return;
+    dragging = true;
+    canvas.setPointerCapture(ev.pointerId);
+    updateSplit(ev);
+  });
+  canvas.addEventListener("pointermove", (ev) => {
+    if (dragging && chkSplit.checked) updateSplit(ev);
+  });
+  canvas.addEventListener("pointerup", () => { dragging = false; });
+  canvas.addEventListener("pointercancel", () => { dragging = false; });
+
+  if (gridToggle) {
+    gridToggle.addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-grid]");
+      if (!btn) return;
+      activeGridMode = btn.dataset.grid;
+      gridToggle.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
+      buildChips();
+      // Jump straight to sigma=13 when user clicks "90x30 (Coarse Nyquist Cliff)" for instant aha!
+      if (activeGridMode === "90x30") {
+        slider.value = String(activeList().length - 1);
+      }
+      renderCurrent();
+    });
+  }
 
   slider.addEventListener("input", renderCurrent);
   chkBc.addEventListener("change", renderCurrent);
   chkThresh.addEventListener("change", renderCurrent);
+  chkSplit.addEventListener("change", () => {
+    // If currently sitting on sigma=2 when turning on Split Compare, bump to sigma=13 so the split is dramatic!
+    if (chkSplit.checked && Number(slider.value) === 0) {
+      slider.value = String(activeList().length - 1);
+    }
+    renderCurrent();
+  });
+  window.addEventListener("endr-mirror-change", renderCurrent);
   renderCurrent();
 
   // Expert Drawer 1: Figure 4 Mesh Independence

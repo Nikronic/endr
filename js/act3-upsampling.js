@@ -1,8 +1,10 @@
 /**
- * Act III — Coupled Sigma <-> Target Mesh Playground, Interactive 4x Sub-Pixel Loupe,
- *           Synchronized Paper Fig. 5 Neural J_diff Chart, 900x300 Benchmark Chart,
- *           and Differentiable Physics Trajectory Scrubber.
+ * Act III — Coupled Sigma <-> Target Mesh Playground, Zero-Shot vs. Post-OC Proof,
+ *           Square-Pixel 4x/8x Cell-Grid Loupe, Synchronized Paper Fig. 5 & 900x300 Charts,
+ *           Step-0 / Voxel-OC Trajectory Scrubber, and Paper Fig. 10 Pillar-3 Drawer.
  */
+
+import { drawBeamImage, loadFieldImage, syncMirrorCanvasSize } from "./canvas-utils.js";
 
 const SIGMA_COLORS = {
   2: "#64748b",
@@ -29,30 +31,26 @@ function renderFig5Chart(svg, models, activeSigma, activeGridLabel) {
   const yOf = (val) => pad.t + ph - ((val - yMin) / (yMax - yMin)) * ph;
 
   let html = "";
-  // Horizontal grid lines
   for (let yTick = 0; yTick <= yMax; yTick += 5) {
     const y = yOf(yTick);
     html += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="var(--border)" stroke-width="1" />`;
     html += `<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="var(--muted)" font-family="var(--font-mono)">${yTick}</text>`;
   }
 
-  // X ticks
   grids.forEach((g, i) => {
     const x = xOf(i);
     const shortG = g.split("x")[0];
     html += `<text x="${x}" y="${H - 22}" text-anchor="middle" font-size="9.5" fill="var(--muted)" font-family="var(--font-mono)">${shortG}</text>`;
   });
   html += `<text x="${pad.l + pw / 2}" y="${H - 5}" text-anchor="middle" font-size="10.5" fill="var(--ink-secondary)">Target Mesh Width n_x (height = n_x / 3)</text>`;
-  html += `<text x="14" y="${pad.t + ph / 2}" text-anchor="middle" font-size="10.5" fill="var(--ink-secondary)" transform="rotate(-90 14 ${pad.t + ph / 2})">Neural J_diff (lower = better match)</text>`;
+  html += `<text x="14" y="${pad.t + ph / 2}" text-anchor="middle" font-size="10.5" fill="var(--ink-secondary)" transform="rotate(-90 14 ${pad.t + ph / 2})">Fine-Mesh Gap J_diff (lower = closer)</text>`;
 
-  // Curves per sigma
   models.forEach((m) => {
     const isActive = m.sigma === activeSigma;
     const color = SIGMA_COLORS[m.sigma] || "#0f766e";
     const pts = m.upsampled_samples.map((u, i) => `${xOf(i).toFixed(1)},${yOf(u.oc_compliance_reduction).toFixed(1)}`).join(" ");
     html += `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="${isActive ? 3.2 : 1.5}" opacity="${isActive ? 1 : 0.35}" />`;
 
-    // Mark optimal finer grid star for each curve
     const optIdx = m.upsampled_samples.findIndex((u) => u.grid_label === m.recommended_target_label);
     if (optIdx >= 0) {
       const optU = m.upsampled_samples[optIdx];
@@ -61,14 +59,12 @@ function renderFig5Chart(svg, models, activeSigma, activeGridLabel) {
       html += `<text x="${ox}" y="${oy + 4}" text-anchor="middle" font-size="${isActive ? 15 : 10}" fill="${isActive ? "var(--accent-warm)" : color}" opacity="${isActive ? 1 : 0.65}">★</text>`;
     }
 
-    // Active grid marker on active sigma curve
     if (isActive) {
       const curIdx = m.upsampled_samples.findIndex((u) => u.grid_label === activeGridLabel);
       if (curIdx >= 0) {
         const curU = m.upsampled_samples[curIdx];
         html += `<circle cx="${xOf(curIdx)}" cy="${yOf(curU.oc_compliance_reduction)}" r="5.5" fill="var(--surface)" stroke="${color}" stroke-width="2.5" />`;
       }
-      // Label near end of active curve
       const lastU = m.upsampled_samples[m.upsampled_samples.length - 1];
       html += `<text x="${W - pad.r - 2}" y="${yOf(lastU.oc_compliance_reduction) - 6}" text-anchor="end" font-size="10.5" font-weight="700" fill="${color}" font-family="var(--font-mono)">σ=${m.sigma}</text>`;
     }
@@ -85,7 +81,7 @@ function renderBenchmarkChart(svg, bench) {
   const ph = H - pad.t - pad.b;
 
   const ocTrace = bench.voxel_oc.trace || [];
-  const maxMin = Math.ceil(bench.voxel_oc.wall_seconds / 60 / 10) * 10; // ~60 min
+  const maxMin = Math.ceil(bench.voxel_oc.wall_seconds / 60 / 10) * 10;
   const yMin = 275;
   const yMax = 520;
 
@@ -106,19 +102,16 @@ function renderBenchmarkChart(svg, bench) {
   html += `<text x="${pad.l + pw / 2}" y="${H - 5}" text-anchor="middle" font-size="10.5" fill="var(--ink-secondary)">Wall-Clock Time (minutes)</text>`;
   html += `<text x="14" y="${pad.t + ph / 2}" text-anchor="middle" font-size="10.5" fill="var(--ink-secondary)" transform="rotate(-90 14 ${pad.t + ph / 2})">900×300 Compliance J</text>`;
 
-  // Voxel OC trace on 900x300
   const filteredOc = ocTrace.filter((p) => p.compliance <= yMax + 200);
   if (filteredOc.length) {
     const pts = filteredOc.map((p) => `${xOf(p.elapsed_seconds / 60).toFixed(1)},${yOf(p.compliance).toFixed(1)}`).join(" ");
     html += `<polyline points="${pts}" fill="none" stroke="#94a3b8" stroke-width="2.4" />`;
-    const last = filteredOc[filteredOc.length - 1];
     const lx = xOf(bench.voxel_oc.wall_seconds / 60);
     const ly = yOf(bench.voxel_oc.compliance);
     html += `<circle cx="${lx}" cy="${ly}" r="4.5" fill="#94a3b8" />`;
     html += `<text x="${lx - 6}" y="${ly - 9}" text-anchor="end" font-size="10" font-weight="600" fill="var(--ink-secondary)" font-family="var(--font-mono)">Voxel OC: 50.8m · J=${bench.voxel_oc.compliance.toFixed(1)}</text>`;
   }
 
-  // ENDR 300x100 -> 900x300 marker + horizontal reference line
   const ex = xOf(bench.endr.wall_seconds / 60);
   const ey = yOf(bench.endr.compliance);
   html += `<line x1="${pad.l}" y1="${ey}" x2="${W - pad.r}" y2="${ey}" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.7" />`;
@@ -129,20 +122,44 @@ function renderBenchmarkChart(svg, bench) {
   svg.innerHTML = html;
 }
 
-function initTrajectoryScrubber(manifest, dataRoot) {
+function drawCoarseCellGrid(ctx, cellsX, cellsY) {
+  const { width, height } = ctx.canvas;
+  ctx.save();
+  ctx.strokeStyle = "rgba(15, 118, 110, 0.30)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let i = 1; i < cellsX; i++) {
+    const x = Math.round((width * i) / cellsX) + 0.5;
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, height);
+  }
+  for (let j = 1; j < cellsY; j++) {
+    const y = Math.round((height * j) / cellsY) + 0.5;
+    ctx.moveTo(0, y);
+    ctx.lineTo(width, y);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
+function initTrajectoryScrubber(manifest, dataRoot, appState) {
   const trajectories = manifest.trajectories || [];
   const runsWrap = document.getElementById("act3-traj-runs");
   const slider = document.getElementById("act3-traj-slider");
   const stepVal = document.getElementById("act3-traj-step-val");
   const telemetry = document.getElementById("act3-traj-telemetry");
-  const img = document.getElementById("act3-traj-img");
+  const canvas = document.getElementById("act3-traj-canvas");
+  const wrap = document.getElementById("act3-traj-wrap");
   const svg = document.getElementById("act3-traj-svg");
   const playBtn = document.getElementById("act3-traj-play");
   const noteEl = document.getElementById("act3-traj-note");
-  if (!trajectories.length || !slider || !svg) return;
+  const chartTitle = document.getElementById("act3-traj-chart-title");
+  const chartSub = document.getElementById("act3-traj-chart-sub");
+  if (!trajectories.length || !slider || !svg || !canvas) return;
 
+  const ctx = canvas.getContext("2d");
   let activeIdx = Math.max(0, trajectories.findIndex((t) => t.sigma === 13));
-  let metricsCache = new Map();
+  const metricsCache = new Map();
   let timer = null;
 
   const loadMetrics = async (traj) => {
@@ -153,47 +170,58 @@ function initTrajectoryScrubber(manifest, dataRoot) {
     return data;
   };
 
-  const renderChart = (series, currentStep) => {
+  const renderChart = (traj, series, currentStep) => {
     const W = 520, H = 245;
     const pad = { l: 48, r: 46, t: 18, b: 36 };
     const pw = W - pad.l - pad.r;
     const ph = H - pad.t - pad.b;
     if (!series || !series.length) return;
 
-    const maxStep = series[series.length - 1].step;
-    const jMin = 260, jMax = 720;
+    const isOc = traj.method === "Voxel OC";
+    const maxStep = Math.max(traj.total_steps, series[series.length - 1].step);
+    const jMin = 260, jMax = isOc ? 900 : 720;
     const vMin = 0.25, vMax = 0.62;
-    const xOf = (s) => pad.l + (pw * s) / maxStep;
+    const xOf = (s) => pad.l + (pw * Math.min(s, maxStep)) / maxStep;
     const yJ = (j) => pad.t + ph - ((Math.min(Math.max(j, jMin), jMax) - jMin) / (jMax - jMin)) * ph;
     const yV = (v) => pad.t + ph - ((Math.min(Math.max(v, vMin), vMax) - vMin) / (vMax - vMin)) * ph;
 
     let html = "";
-    [300, 400, 500, 600, 700].forEach((j) => {
+    const jTicks = isOc ? [300, 450, 600, 750, 900] : [300, 400, 500, 600, 700];
+    jTicks.forEach((j) => {
       const y = yJ(j);
       html += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="var(--border)" stroke-width="1" />`;
       html += `<text x="${pad.l - 7}" y="${y + 4}" text-anchor="end" font-size="9.5" fill="var(--accent)" font-family="var(--font-mono)">${j}</text>`;
     });
-    [0.30, 0.40, 0.50, 0.60].forEach((v) => {
-      const y = yV(v);
-      html += `<text x="${W - pad.r + 6}" y="${y + 4}" text-anchor="start" font-size="9.5" fill="var(--accent-warm)" font-family="var(--font-mono)">${v.toFixed(2)}</text>`;
-    });
-    // Volume target dashed line V0 = 0.30
-    html += `<line x1="${pad.l}" y1="${yV(0.30)}" x2="${W - pad.r}" y2="${yV(0.30)}" stroke="var(--accent-warm)" stroke-width="1" stroke-dasharray="3 3" opacity="0.7" />`;
+
+    if (!isOc) {
+      [0.30, 0.40, 0.50, 0.60].forEach((v) => {
+        const y = yV(v);
+        html += `<text x="${W - pad.r + 6}" y="${y + 4}" text-anchor="start" font-size="9.5" fill="var(--accent-warm)" font-family="var(--font-mono)">${v.toFixed(2)}</text>`;
+      });
+      html += `<line x1="${pad.l}" y1="${yV(0.30)}" x2="${W - pad.r}" y2="${yV(0.30)}" stroke="var(--accent-warm)" stroke-width="1" stroke-dasharray="3 3" opacity="0.7" />`;
+    }
 
     const ptsJ = series.map((p) => `${xOf(p.step).toFixed(1)},${yJ(p.compliance).toFixed(1)}`).join(" ");
-    const ptsV = series.map((p) => `${xOf(p.step).toFixed(1)},${yV(p.volume).toFixed(1)}`).join(" ");
     html += `<polyline points="${ptsJ}" fill="none" stroke="var(--accent)" stroke-width="2.3" />`;
-    html += `<polyline points="${ptsV}" fill="none" stroke="var(--accent-warm)" stroke-width="1.9" opacity="0.85" />`;
 
-    // Active step cursor
+    if (!isOc) {
+      const ptsV = series.map((p) => `${xOf(p.step).toFixed(1)},${yV(p.volume).toFixed(1)}`).join(" ");
+      html += `<polyline points="${ptsV}" fill="none" stroke="var(--accent-warm)" stroke-width="1.9" opacity="0.85" />`;
+    }
+
     const cx = xOf(currentStep);
     html += `<line x1="${cx}" y1="${pad.t}" x2="${cx}" y2="${pad.t + ph}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 2" />`;
 
-    [0, 1000, 2500, 5000].forEach((s) => {
+    const xTicks = isOc ? [0, 600, 1400, 2100, 2824] : [0, 1000, 2500, 5000];
+    xTicks.forEach((s) => {
       html += `<text x="${xOf(s)}" y="${H - 12}" text-anchor="middle" font-size="9.5" fill="var(--muted)" font-family="var(--font-mono)">${s}</text>`;
     });
     html += `<text x="${pad.l + 4}" y="${pad.t + 12}" font-size="10" font-weight="700" fill="var(--accent)">Compliance J(t)</text>`;
-    html += `<text x="${W - pad.r - 4}" y="${pad.t + 12}" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent-warm)">Volume V(t) → 0.30</text>`;
+    if (!isOc) {
+      html += `<text x="${W - pad.r - 4}" y="${pad.t + 12}" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent-warm)">Volume V(t) → 0.30</text>`;
+    } else {
+      html += `<text x="${W - pad.r - 4}" y="${pad.t + 12}" text-anchor="end" font-size="10" font-weight="700" fill="var(--muted)">Fixed V = 0.30</text>`;
+    }
     svg.innerHTML = html;
   };
 
@@ -201,16 +229,30 @@ function initTrajectoryScrubber(manifest, dataRoot) {
     const traj = trajectories[activeIdx];
     const fIdx = Math.min(Number(slider.value), traj.frames.length - 1);
     const frame = traj.frames[fIdx];
-    img.src = `${dataRoot}/${frame.field_url}`;
-    stepVal.textContent = `Step ${frame.step} / ${traj.total_steps}`;
+
+    stepVal.textContent = frame.label || `Step ${frame.step} / ${traj.total_steps}`;
     const jText = frame.compliance != null ? frame.compliance.toFixed(2) : "—";
-    telemetry.textContent = `J = ${jText} · V = ${frame.volume.toFixed(5)} · σ = ${traj.sigma}`;
-    noteEl.textContent = traj.has_early_steps
-      ? `Logarithmic checkpoint trajectory active (${traj.frames.length} real frames starting from step ${traj.frames[0].step}).`
-      : `Showing ${traj.frames.length} archived checkpoints (steps ${traj.frames[0].step}–${traj.frames[traj.frames.length - 1].step}). Run tools/demo_runs/run_local_trajectories.sh (~32 min) to unlock steps 1–500 automatically.`;
+    if (traj.method === "Voxel OC") {
+      const mins = frame.elapsed_seconds != null ? ` · ${(frame.elapsed_seconds / 60).toFixed(1)} min` : "";
+      telemetry.textContent = `J = ${jText} · V = ${frame.volume.toFixed(4)}${mins}`;
+      chartTitle.textContent = "900×300 Voxel OC Convergence Trace";
+      chartSub.textContent = "Stopped at 50m 46s (J = 328.7)";
+      noteEl.textContent = "Direct 900×300 Voxel OC baseline starting from uniform 30% density—even after 2,700+ slow CPU iterations (~51 min), compliance remains stuck at J = 328.7.";
+    } else {
+      telemetry.textContent = `J = ${jText} · V = ${frame.volume.toFixed(5)} · σ = ${traj.sigma}`;
+      chartTitle.textContent = "Logged Compliance J(t) & Volume V(t)";
+      chartSub.textContent = "5,000 Adam + VoxelFEM steps";
+      noteEl.textContent = traj.has_early_steps
+        ? `Logarithmic checkpoint trajectory active (${traj.frames.length} real frames starting from Step 0).`
+        : "Starts from exact Step 0 homogeneous init (ρ₀ = 0.30) followed by archived 500-step checkpoints. Run tools/demo_runs/run_local_trajectories.sh (--quick for ~3 min, or full ~32 min) to fill in steps 1–500.";
+    }
+
+    syncMirrorCanvasSize(canvas, wrap, appState.mirror);
+    const img = await loadFieldImage(dataRoot, frame.field_url);
+    drawBeamImage(ctx, img, { mirror: appState.mirror, smooth: false });
 
     const metrics = await loadMetrics(traj);
-    renderChart(metrics.series, frame.step);
+    renderChart(traj, metrics.series, frame.step);
   };
 
   const selectRun = (idx) => {
@@ -218,8 +260,9 @@ function initTrajectoryScrubber(manifest, dataRoot) {
     const traj = trajectories[activeIdx];
     slider.min = "0";
     slider.max = String(traj.frames.length - 1);
-    slider.value = String(traj.frames.length - 1);
+    slider.value = "0"; // Start at Step 0 so visitors immediately see emergence when sliding or pressing Play!
     runsWrap.querySelectorAll("button").forEach((b, i) => b.classList.toggle("active", i === activeIdx));
+    traj.frames.forEach((f) => loadFieldImage(dataRoot, f.field_url));
     renderFrame();
   };
 
@@ -254,10 +297,38 @@ function initTrajectoryScrubber(manifest, dataRoot) {
     }, 650);
   });
 
+  window.addEventListener("endr-mirror-change", renderFrame);
   selectRun(activeIdx);
 }
 
-export function initAct3(manifest, dataRoot) {
+function renderFigure10Drawer(manifest, dataRoot) {
+  const gallery = document.getElementById("act3-fig10-gallery");
+  const fig10 = manifest.density_space_oc;
+  if (!gallery || !fig10) return;
+
+  const ref = fig10.direct_endr_reference;
+  const tiles = [
+    `<div class="mini-tile" style="border-color:var(--accent);border-width:2px;">
+      <img src="${dataRoot}/${ref.field_url}" alt="${ref.label}">
+      <div class="mini-tile-caption">
+        <span style="color:var(--accent);font-weight:700;">End-to-End ENDR</span>
+        <span style="color:var(--accent);font-weight:700;">J=${ref.compliance.toFixed(1)}</span>
+      </div>
+    </div>`,
+    ...fig10.alternating_cases.map((c) => `
+      <div class="mini-tile">
+        <img src="${dataRoot}/${c.field_url}" alt="${c.label}">
+        <div class="mini-tile-caption">
+          <span>OC+MLP σ=${c.sigma} (${c.mse_steps})</span>
+          <span>J=${c.compliance.toFixed(1)}</span>
+        </div>
+      </div>
+    `),
+  ];
+  gallery.innerHTML = tiles.join("");
+}
+
+export function initAct3(manifest, dataRoot, appState) {
   const models = (manifest.sigma_sweeps?.mbb_beam || []).filter(
     (entry) => entry.upsampled_samples && entry.upsampled_samples.length > 0
   );
@@ -269,6 +340,9 @@ export function initAct3(manifest, dataRoot) {
   const gridSlider = document.getElementById("act3-grid-slider");
   const gridVal = document.getElementById("act3-grid-val");
   const autoSnap = document.getElementById("act3-autosnap");
+  const stageToggle = document.getElementById("act3-stage-toggle");
+  const chkZoom8x = document.getElementById("act3-zoom-8x");
+  const chkGrid = document.getElementById("act3-show-grid");
 
   const mainCanvas = document.getElementById("act3-main-canvas");
   const mainCtx = mainCanvas.getContext("2d");
@@ -277,7 +351,9 @@ export function initAct3(manifest, dataRoot) {
   const fineCanvas = document.getElementById("act3-loupe-fine");
   const fineCtx = fineCanvas.getContext("2d");
 
-  const elLoupeTarget = document.getElementById("act3-loupe-target-label");
+  const elLoupeRightHead = document.getElementById("act3-loupe-right-head");
+  const elLoupeZoomL = document.getElementById("act3-loupe-zoom-l");
+  const elLoupeZoomR = document.getElementById("act3-loupe-zoom-r");
   const elRawJ = document.getElementById("act3-raw-j");
   const elRawVol = document.getElementById("act3-raw-vol");
   const elFinalJ = document.getElementById("act3-final-j");
@@ -288,27 +364,15 @@ export function initAct3(manifest, dataRoot) {
   const fig5Svg = document.getElementById("act3-fig5-svg");
   const benchSvg = document.getElementById("act3-bench-svg");
 
-  const imgCache = new Map();
-  const loadImage = (url) => {
-    if (imgCache.has(url)) return imgCache.get(url);
-    const p = new Promise((resolve, reject) => {
-      const im = new Image();
-      im.onload = () => resolve(im);
-      im.onerror = reject;
-      im.src = `${dataRoot}/${url}`;
-    });
-    imgCache.set(url, p);
-    return p;
-  };
-
-  // Focus point in normalized [0,1]x[0,1] coordinates for the 4x magnifier
   let focus = { x: 0.37, y: 0.48 };
+  let viewStage = "initial"; // "initial" (Zero-Shot Neural) | "final" (Post-OC Fine Physics)
   let activeCoarseImg = null;
   let activeFineImg = null;
+  let activeSample = null;
 
   sigmaSlider.min = "0";
   sigmaSlider.max = String(models.length - 1);
-  sigmaSlider.value = String(models.length - 1); // Start on sigma=13 showcase!
+  sigmaSlider.value = String(models.length - 1); // Start on sigma=13 showcase
 
   sigmaChips.innerHTML = "";
   models.forEach((m, idx) => {
@@ -325,16 +389,20 @@ export function initAct3(manifest, dataRoot) {
   });
 
   const drawCanvases = () => {
-    if (!activeCoarseImg || !activeFineImg) return;
+    if (!activeCoarseImg || !activeFineImg || !activeSample) return;
 
-    // 1) Main beam canvas (fine target query) + magnifier reticle
+    // 1) Main beam canvas + exact square-pixel reticle
     mainCtx.clearRect(0, 0, mainCanvas.width, mainCanvas.height);
     mainCtx.imageSmoothingEnabled = true;
     mainCtx.drawImage(activeFineImg, 0, 0, mainCanvas.width, mainCanvas.height);
 
-    // Magnifier box covers 16% width x 28% height (~4x zoom)
-    const boxFracW = 0.16;
-    const boxFracH = 0.28;
+    // Exact 3:2 coarse-cell window matching 450x300 loupe canvas (zero stretching!)
+    const deep = chkZoom8x && chkZoom8x.checked;
+    const coarseCellsX = deep ? 18 : 36;
+    const coarseCellsY = deep ? 12 : 24;
+    const boxFracW = coarseCellsX / 300;
+    const boxFracH = coarseCellsY / 100;
+
     const cx = Math.min(1 - boxFracW / 2, Math.max(boxFracW / 2, focus.x));
     const cy = Math.min(1 - boxFracH / 2, Math.max(boxFracH / 2, focus.y));
     const x0 = cx - boxFracW / 2;
@@ -344,11 +412,11 @@ export function initAct3(manifest, dataRoot) {
     mainCtx.strokeStyle = "#0f766e";
     mainCtx.lineWidth = 2.5;
     mainCtx.strokeRect(x0 * mainCanvas.width, y0 * mainCanvas.height, boxFracW * mainCanvas.width, boxFracH * mainCanvas.height);
-    mainCtx.fillStyle = "rgba(15, 118, 110, 0.12)";
+    mainCtx.fillStyle = "rgba(15, 118, 110, 0.14)";
     mainCtx.fillRect(x0 * mainCanvas.width, y0 * mainCanvas.height, boxFracW * mainCanvas.width, boxFracH * mainCanvas.height);
     mainCtx.restore();
 
-    // 2) Left Loupe: Coarse 300x100 pixels (nearest-neighbor pixelated to show actual FEM elements!)
+    // 2) Left Loupe: Coarse 300x100 pixels
     coarseCtx.clearRect(0, 0, coarseCanvas.width, coarseCanvas.height);
     coarseCtx.imageSmoothingEnabled = false;
     coarseCtx.drawImage(
@@ -359,8 +427,11 @@ export function initAct3(manifest, dataRoot) {
       boxFracH * activeCoarseImg.naturalHeight,
       0, 0, coarseCanvas.width, coarseCanvas.height
     );
+    if (chkGrid && chkGrid.checked) {
+      drawCoarseCellGrid(coarseCtx, coarseCellsX, coarseCellsY);
+    }
 
-    // 3) Right Loupe: Neural Continuous Query on Target Grid
+    // 3) Right Loupe: Target Grid Neural Query (or Post-OC Final)
     fineCtx.clearRect(0, 0, fineCanvas.width, fineCanvas.height);
     fineCtx.imageSmoothingEnabled = false;
     fineCtx.drawImage(
@@ -371,6 +442,20 @@ export function initAct3(manifest, dataRoot) {
       boxFracH * activeFineImg.naturalHeight,
       0, 0, fineCanvas.width, fineCanvas.height
     );
+    if (chkGrid && chkGrid.checked) {
+      drawCoarseCellGrid(fineCtx, coarseCellsX, coarseCellsY);
+    }
+
+    const linScale = activeSample.grid[0] / 300;
+    const subCells = Math.round(linScale * linScale * 10) / 10;
+    if (elLoupeZoomL) {
+      elLoupeZoomL.textContent = `${coarseCellsX}×${coarseCellsY} coarse voxels (${deep ? "8×" : "4×"})`;
+    }
+    if (elLoupeZoomR) {
+      elLoupeZoomR.textContent = linScale <= 1.01
+        ? "Same grid (slide Target Mesh right!)"
+        : `${linScale.toFixed(2).replace(/\.00$/, "")}×${linScale.toFixed(2).replace(/\.00$/, "")} = ${subCells} sub-cells / voxel`;
+    }
   };
 
   const renderState = async () => {
@@ -380,31 +465,40 @@ export function initAct3(manifest, dataRoot) {
     gridSlider.max = String(samples.length - 1);
     const gIdx = Math.min(Number(gridSlider.value), samples.length - 1);
     const sample = samples[gIdx];
+    activeSample = sample;
 
     sigmaVal.textContent = `σ = ${model.sigma}`;
     gridVal.textContent = `${sample.grid[0]} × ${sample.grid[1]} (${(sample.elements / 30000).toFixed(1)}× elements)`;
-    elLoupeTarget.textContent = `${sample.grid[0]} × ${sample.grid[1]}`;
+    if (elLoupeRightHead) {
+      const prefix = viewStage === "final" ? "Post-OC Fine Physics" : "Zero-Shot Neural Query";
+      elLoupeRightHead.innerHTML = `${prefix} (<span id="act3-loupe-target-label">${sample.grid[0]} × ${sample.grid[1]}</span>)`;
+    }
 
     sigmaChips.querySelectorAll("button").forEach((b) => {
       b.classList.toggle("active", Number(b.dataset.idx) === mIdx);
     });
 
     elRawJ.textContent = sample.raw_compliance.toFixed(3);
-    elRawVol.textContent = `Volume: ${sample.raw_volume.toFixed(5)}`;
+    elRawVol.textContent = `0 fine steps · Vol ${sample.raw_volume.toFixed(5)}`;
     elFinalJ.textContent = sample.oc_final_compliance.toFixed(3);
-    elOcSteps.textContent = `Converged in ${sample.oc_steps} OC steps`;
+    const gapPct = sample.raw_to_final_pct != null ? `${sample.raw_to_final_pct.toFixed(2)}% raw gap` : "";
+    elOcSteps.textContent = `${gapPct} · ${sample.oc_steps} OC steps`;
     elJDiff.textContent = sample.oc_compliance_reduction.toFixed(3);
     const isOpt = sample.grid_label === model.recommended_target_label;
     elOptBadge.textContent = isOpt
-      ? `★ Optimal finer mesh for σ = ${model.sigma}`
-      : `Optimal finer mesh for σ = ${model.sigma} is ${model.recommended_target_label?.replace("x", "×")}`;
+      ? `★ Natural optimal fine mesh for σ = ${model.sigma}`
+      : `Optimal fine mesh for σ = ${model.sigma}: ${model.recommended_target_label?.replace("x", "×")}`;
     elElements.textContent = sample.elements.toLocaleString();
 
     renderFig5Chart(fig5Svg, models, model.sigma, sample.grid_label);
 
+    const targetUrl = (viewStage === "final" && sample.final_field_url)
+      ? sample.final_field_url
+      : (sample.field_url || model.field_url);
+
     const [coarseIm, fineIm] = await Promise.all([
-      loadImage(model.field_url),
-      loadImage(sample.field_url || model.field_url),
+      loadFieldImage(dataRoot, model.field_url),
+      loadFieldImage(dataRoot, targetUrl),
     ]);
     activeCoarseImg = coarseIm;
     activeFineImg = fineIm;
@@ -429,7 +523,18 @@ export function initAct3(manifest, dataRoot) {
     if (autoSnap.checked) onSigmaChange();
   });
 
-  // Interactive pointer tracking on main canvas
+  if (stageToggle) {
+    stageToggle.addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-stage]");
+      if (!btn) return;
+      viewStage = btn.dataset.stage;
+      stageToggle.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
+      renderState();
+    });
+  }
+  if (chkZoom8x) chkZoom8x.addEventListener("change", drawCanvases);
+  if (chkGrid) chkGrid.addEventListener("change", drawCanvases);
+
   const updateFocusFromEvent = (ev) => {
     const rect = mainCanvas.getBoundingClientRect();
     const x = (ev.clientX - rect.left) / rect.width;
@@ -440,7 +545,6 @@ export function initAct3(manifest, dataRoot) {
   mainCanvas.addEventListener("pointermove", updateFocusFromEvent);
   mainCanvas.addEventListener("pointerdown", updateFocusFromEvent);
 
-  // Hotspot jump buttons
   document.querySelectorAll("button[data-hotspot]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const [hx, hy] = btn.dataset.hotspot.split(",").map(Number);
@@ -450,6 +554,7 @@ export function initAct3(manifest, dataRoot) {
   });
 
   renderBenchmarkChart(benchSvg, manifest.benchmarks?.upsampling_900x300);
+  renderFigure10Drawer(manifest, dataRoot);
   onSigmaChange();
-  initTrajectoryScrubber(manifest, dataRoot);
+  initTrajectoryScrubber(manifest, dataRoot, appState);
 }
